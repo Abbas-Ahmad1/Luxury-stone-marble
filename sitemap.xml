@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap for the Stone & Marble Specialist website.
+     Replace http://localhost/stone-marble with the real domain
+     before submitting this sitemap to Google Search Console. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>http://localhost/stone-marble/index.php</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+    <url><loc>http://localhost/stone-marble/about.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>http://localhost/stone-marble/services.php</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+    <url><loc>http://localhost/stone-marble/service-details.php?id=1</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>http://localhost/stone-marble/service-details.php?id=2</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>http://localhost/stone-marble/service-details.php?id=3</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>http://localhost/stone-marble/service-details.php?id=4</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>http://localhost/stone-marble/service-details.php?id=5</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url><loc>http://localhost/stone-marble/projects.php</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+    <url><loc>http://localhost/stone-marble/gallery.php</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

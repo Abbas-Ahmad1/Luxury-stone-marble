@@ -1,0 +1,14 @@
+# Luxury Stone & Marble — root .htaccess (XAMPP / Apache)
+# Direct web access to config/ and includes/ is blocked by the
+# .htaccess files inside those folders. PHP includes still work
+# because they read files from disk, not over HTTP.
+
+Options -Indexes
+
+# Never serve the database dump or environment files over HTTP.
+<FilesMatch "\.(sql|env|log)$">
+    Require all denied
+</FilesMatch>
+
+# Sensible default: hide server signature details where allowed.
+ServerSignature Off
