@@ -48,11 +48,11 @@ function quote_respond(array $payload, bool $isAjax, string $referer): void
     }
     if (!empty($payload['success'])) {
         $_SESSION['quote_success'] = true;
-        redirect($referer . (str_contains($referer, '?') ? '&' : '?') . 'quote=success#quote');
+        redirect($referer . (str_contains($referer, '?') ? '&' : '?') . 'quote=success#home');
     }
     $_SESSION['quote_errors'] = $payload['errors'] ?? [];
     $_SESSION['quote_old'] = $payload['old'] ?? [];
-    redirect($referer . '#quote');
+    redirect($referer . '#home');
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {

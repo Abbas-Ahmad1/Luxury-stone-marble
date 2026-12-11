@@ -1,9 +1,9 @@
 <?php
 /**
- * About page (Stage 3, new).
- * Expanded version of the homepage About section. No invented company
- * history or certifications — all descriptive text is clearly marked
- * editable placeholder until the owner supplies the final copy.
+ * About page — separate standalone page.
+ * No invented company history or certifications — all descriptive text
+ * is clearly marked editable placeholder until the owner supplies the
+ * final copy.
  */
 
 declare(strict_types=1);

@@ -1,12 +1,16 @@
 <?php
-// Premium sticky navbar (Project Update Phase 1).
-// On index.php the links smooth-scroll to homepage sections; on other
-// pages they link back to index.php#section so the anchor always works.
+// Premium sticky navbar.
+// The homepage is now hero + projects + gallery only, so About and
+// Services always link to their separate pages. On index.php,
+// Projects/Gallery link to the homepage sections (#projects/#gallery);
+// on every other page they link to projects.php / gallery.php.
 // $currentPage is set by pages before including the navbar; default home.
 $otherLang = ($lang === 'ar') ? 'en' : 'ar';
 $currentPage = $currentPage ?? basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 $isHome = ($currentPage === 'index.php');
-$anchor = $isHome ? '#' : 'index.php#';
+$sectionAnchor = static function (string $section) use ($isHome): string {
+    return $isHome ? '#' . $section : $section . '.php';
+};
 $navActive = static function (string $page) use ($currentPage, $isHome): string {
     return ($currentPage === $page) ? ' active' : '';
 };
@@ -36,11 +40,10 @@ $navActive = static function (string $page) use ($currentPage, $isHome): string 
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link<?php echo $navActive('index.php'); ?>" href="index.php"><?php echo e(t('nav_home')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link<?php echo $navActive('about.php'); ?>" href="<?php echo $isHome ? e($anchor) . 'about' : 'about.php'; ?>"><?php echo e(t('nav_about')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link<?php echo $navActive('services.php'); ?>" href="<?php echo $isHome ? e($anchor) . 'services' : 'services.php'; ?>"><?php echo e(t('nav_services')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link<?php echo $navActive('projects.php'); ?>" href="<?php echo $isHome ? e($anchor) . 'projects' : 'projects.php'; ?>"><?php echo e(t('nav_projects')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link<?php echo $navActive('gallery.php'); ?>" href="<?php echo $isHome ? e($anchor) . 'gallery' : 'gallery.php'; ?>"><?php echo e(t('nav_gallery')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?php echo e($anchor); ?>reviews"><?php echo e(t('nav_testimonials')); ?></a></li>
+                    <li class="nav-item"><a class="nav-link<?php echo $navActive('about.php'); ?>" href="about.php"><?php echo e(t('nav_about')); ?></a></li>
+                    <li class="nav-item"><a class="nav-link<?php echo $navActive('services.php'); ?>" href="services.php"><?php echo e(t('nav_services')); ?></a></li>
+                    <li class="nav-item"><a class="nav-link<?php echo $navActive('projects.php'); ?>" href="<?php echo e($sectionAnchor('projects')); ?>"><?php echo e(t('nav_projects')); ?></a></li>
+                    <li class="nav-item"><a class="nav-link<?php echo $navActive('gallery.php'); ?>" href="<?php echo e($sectionAnchor('gallery')); ?>"><?php echo e(t('nav_gallery')); ?></a></li>
                     <li class="nav-item"><a class="nav-link nav-admin-link" href="admin/login.php"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <?php echo e(t('nav_admin')); ?></a></li>
                 </ul>
                 <a class="btn btn-gold lang-switch" href="<?php echo e(url_with_lang($otherLang)); ?>">

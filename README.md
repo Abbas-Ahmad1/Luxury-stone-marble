@@ -5,6 +5,29 @@
 **Contact:** +966500109562 (WhatsApp and telephone)
 **Stack:** PHP 8+, MySQL (PDO), Bootstrap 5, Font Awesome, GSAP. No React / Laravel / Node.js.
 
+## Homepage simplification (Dec 2026)
+
+The homepage (`index.php`) now contains **only** the hero section plus
+**8 pictures in 2 sections**: 4 project cards and exactly 4 gallery
+images, with "View All Projects" / "View Full Gallery" buttons. No other
+images are on the homepage.
+
+Removed from the homepage: statistics, services, about, the testimonials
+slider and the inline quotation section. The quote **modal** (hero CTA)
+still works on every page, and `quote-submit.php` is unchanged except
+that its non-AJAX redirect anchor is now `#home` (the old `#quote`
+section no longer exists).
+
+Projects, About, Gallery and Services are separate standalone pages:
+`projects.php` (filter + pagination), `gallery.php` (filter + pagination
++ lightbox), `about.php`, `services.php` (+ `service-details.php`).
+The navbar links to those pages directly; on the homepage itself,
+Projects/Gallery link to the `#projects` / `#gallery` sections.
+Testimonials are still managed in the admin panel, but no testimonial
+is shown on the homepage. Language files are now 147 keys each
+(19 keys for the removed homepage sections were deleted from both
+`ar.php` and `en.php`). No database change was needed.
+
 ## Project Update — UI/UX redesign, GSAP, admin dashboard & new features
 
 This update (Dec 2026) inspected the existing 59-file site, fixed the real

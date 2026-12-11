@@ -15,15 +15,8 @@ return [
     'hero_cta_quote'        => 'Request a Quote',
     'hero_cta_projects'     => 'View Our Projects',
 
-    'stats_title'           => 'Our Numbers',
-    'stats_services'        => 'Professional Services',
-    'stats_projects'        => 'Completed Projects',
-    'stats_experience'      => 'Years of Experience',
-    'stats_support'         => 'Customer Support',
-    'stats_note'            => 'Figures above are demo placeholders, editable from the admin panel.',
 
     'services_title'        => 'Our Services',
-    'services_subtitle'     => 'Professional stone, marble and tile services.',
     'services_view_details' => 'View Details',
 
     'about_title'           => 'About Us',
@@ -38,12 +31,7 @@ return [
     'gallery_subtitle'      => 'Snapshots of our stone and marble work.',
     'gallery_view_all'      => 'View Full Gallery',
 
-    'reviews_title'         => 'What Our Customers Say',
-    'reviews_subtitle'      => 'Real experiences from our customers.',
 
-    'cta_title'             => 'Ready to Transform Your Project?',
-    'cta_text'              => 'Contact us today for a quote for your project.',
-    'cta_button'            => 'Request a Quote',
 
     'footer_about'          => 'Premium stone and marble supply, installation and restoration.',
     'footer_links'          => 'Quick Links',
@@ -96,7 +84,6 @@ return [
     'projects_demo_note'    => 'Projects shown are demo data — not real completed work yet.',
     'gallery_demo_note'     => 'Demo gallery images — replace them with photos of real projects.',
 
-    'reviews_empty'         => 'Customer reviews will appear here once added by the admin.',
 
     'gallery_category_all'  => 'All',
     'common_prev'           => 'Previous',
@@ -169,14 +156,8 @@ return [
     'about_page_approach_text' => 'We start by understanding your needs, then choose the right materials, carry out the work with care, and follow up with you after handover when needed.',
     'about_page_values_title' => 'What Sets Us Apart',
     'services_page_subtitle' => 'All our stone, marble and tile services — choose one to see details.',
-    'nav_testimonials' => 'Testimonials',
     'nav_admin' => 'Admin Login',
     'hero_badge' => 'Stone & Marble Specialist',
-    'reviews_prev' => 'Previous testimonial',
-    'reviews_next' => 'Next testimonial',
-    'reviews_no_image' => 'Customer photo',
-    'reviews_location' => 'Location',
-    'reviews_autoplay_note' => 'Testimonials change automatically every 20 seconds.',
     'quote_section_title' => 'Request a Quote',
     'quote_section_text' => 'Tell us about your project and we will get back to you with a quote.',
     'footer_location' => 'Location',

@@ -15,15 +15,8 @@ return [
     'hero_cta_quote'        => 'اطلب عرض سعر',
     'hero_cta_projects'     => 'شاهد أعمالنا',
 
-    'stats_title'           => 'أرقامنا',
-    'stats_services'        => 'خدمات احترافية',
-    'stats_projects'        => 'مشاريع منجزة',
-    'stats_experience'      => 'سنوات من الخبرة',
-    'stats_support'         => 'دعم العملاء',
-    'stats_note'            => 'الأرقام أعلاه قيم تجريبية قابلة للتعديل من لوحة التحكم.',
 
     'services_title'        => 'خدماتنا',
-    'services_subtitle'     => 'خدمات احترافية في الحجر والرخام والبلاط.',
     'services_view_details' => 'عرض التفاصيل',
 
     'about_title'           => 'من نحن',
@@ -38,12 +31,7 @@ return [
     'gallery_subtitle'      => 'لقطات من أعمال الحجر والرخام.',
     'gallery_view_all'      => 'عرض المعرض الكامل',
 
-    'reviews_title'         => 'آراء عملائنا',
-    'reviews_subtitle'      => 'تجارب حقيقية من عملائنا.',
 
-    'cta_title'             => 'هل تحتاج إلى خدمات الحجر والرخام؟',
-    'cta_text'              => 'تواصل معنا اليوم للحصول على عرض سعر لمشروعك.',
-    'cta_button'            => 'اطلب عرض سعر',
 
     'footer_about'          => 'توريد وتركيب وترميم الحجر والرخام بأعلى معايير الجودة والاحترافية.',
     'footer_links'          => 'روابط سريعة',
@@ -96,7 +84,6 @@ return [
     'projects_demo_note'    => 'المشاريع المعروضة بيانات تجريبية — ليست أعمالاً حقيقية منفذة بعد.',
     'gallery_demo_note'     => 'صور تجريبية من معرض الصور — استبدلها بصور المشاريع الحقيقية.',
 
-    'reviews_empty'         => 'ستظهر آراء العملاء هنا بعد إضافتها من لوحة التحكم.',
 
     'gallery_category_all'  => 'الكل',
     'common_prev'           => 'السابق',
@@ -169,14 +156,8 @@ return [
     'about_page_approach_text' => 'نبدأ بفهم احتياجاتك، ثم نختار الخامات المناسبة، وننفذ العمل بعناية، ونتابع معك بعد التسليم عند الحاجة.',
     'about_page_values_title' => 'ما الذي يميزنا؟',
     'services_page_subtitle' => 'جميع خدماتنا في الحجر والرخام والبلاط — اختر خدمة لعرض التفاصيل.',
-    'nav_testimonials' => 'آراء العملاء',
     'nav_admin' => 'تسجيل الإدارة',
     'hero_badge' => 'معلم حجر والرخام',
-    'reviews_prev' => 'الرأي السابق',
-    'reviews_next' => 'الرأي التالي',
-    'reviews_no_image' => 'صورة العميل',
-    'reviews_location' => 'الموقع',
-    'reviews_autoplay_note' => 'تتغير الآراء تلقائياً كل 20 ثانية.',
     'quote_section_title' => 'اطلب عرض سعر',
     'quote_section_text' => 'أخبرنا عن مشروعك وسنعود إليك بعرض سعر.',
     'footer_location' => 'الموقع',
