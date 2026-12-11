@@ -40,7 +40,7 @@ require __DIR__ . '/includes/navbar.php';
         <div class="container position-relative">
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
-                    <span class="hero-badge"><?php echo e(t('site_name')); ?></span>
+                    <span class="hero-badge"><?php echo e(t('hero_badge')); ?></span>
                     <h1 class="hero-title"><?php echo e(t('hero_title')); ?></h1>
                     <p class="hero-description"><?php echo e(t('hero_description')); ?></p>
                     <div class="hero-actions">
@@ -97,10 +97,10 @@ require __DIR__ . '/includes/navbar.php';
                 <h2 class="section-title"><?php echo e(t('services_title')); ?></h2>
                 <p class="section-subtitle"><?php echo e(t('services_subtitle')); ?></p>
             </div>
-            <div class="row g-4">
+            <div class="row g-3 service-grid">
                 <?php foreach ($services as $service): ?>
-                <div class="col-md-6 col-lg-4">
-                    <article class="service-card reveal h-100">
+                <div class="col-6 col-md-4 col-lg-3 col-xl-2-4">
+                    <article class="service-card service-card-compact reveal h-100">
                         <div class="service-image">
                             <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
                             <span class="service-icon"><i class="<?php echo e($service['icon'] ?? service_icon((int) $service['id'])); ?>" aria-hidden="true"></i></span>
@@ -170,7 +170,8 @@ require __DIR__ . '/includes/navbar.php';
                         <div class="project-body">
                             <h3><?php echo e(loc_title($project)); ?></h3>
                             <p class="mb-1"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location'] ?? ''); ?></p>
-                            <p class="text-muted small mb-0"><?php echo e($project['category'] ?? ''); ?></p>
+                            <p class="text-muted small mb-2"><?php echo e($project['category'] ?? ''); ?></p>
+                            <a class="btn btn-outline-dark btn-sm" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_details')); ?></a>
                         </div>
                     </article>
                 </div>
@@ -196,7 +197,7 @@ require __DIR__ . '/includes/navbar.php';
                 <?php foreach ($gallery as $index => $image): ?>
                 <div class="col-6 col-md-3">
                     <figure class="gallery-item reveal">
-                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener" data-lightbox data-index="<?php echo (int) $index; ?>"
+                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
                            data-src="<?php echo e($image['image']); ?>"
                            data-caption="<?php echo e(loc_caption($image)); ?>">
                             <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
@@ -223,20 +224,40 @@ require __DIR__ . '/includes/navbar.php';
                 <p class="section-subtitle"><?php echo e(t('reviews_subtitle')); ?></p>
             </div>
             <?php if (!empty($testimonials)): ?>
-            <div class="row g-4">
-                <?php foreach ($testimonials as $review): ?>
-                <div class="col-md-6 col-lg-4">
-                    <article class="review-card reveal h-100">
+            <div class="testimonial-slider" id="testimonial-slider" data-autoplay="20000" tabindex="0"
+                 aria-roledescription="carousel" aria-label="<?php echo e(t('reviews_title')); ?>">
+                <div class="testimonial-viewport">
+                    <?php foreach ($testimonials as $tIndex => $review): ?>
+                    <article class="review-card testimonial-slide<?php echo $tIndex === 0 ? ' is-active' : ''; ?>"<?php echo $tIndex === 0 ? '' : ' hidden'; ?> aria-hidden="<?php echo $tIndex === 0 ? 'false' : 'true'; ?>">
+                        <?php $tImg = $review['image'] ?? ''; ?>
+                        <?php if ($tImg !== ''): ?>
+                        <img class="review-avatar" src="<?php echo e($tImg); ?>" alt="<?php echo e($review['customer_name'] ?? ''); ?>" loading="lazy">
+                        <?php else: ?>
+                        <span class="review-avatar review-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                        <?php endif; ?>
                         <p class="review-stars" aria-label="<?php echo (int) ($review['rating'] ?? 5); ?> / 5">
                             <?php for ($i = 1; $i <= 5; $i++): ?>
                             <i class="fa-solid fa-star<?php echo ($i <= (int) ($review['rating'] ?? 5)) ? '' : ' text-muted'; ?>" aria-hidden="true"></i>
                             <?php endfor; ?>
                         </p>
-                        <p><?php echo e(($lang === 'ar') ? ($review['review_ar'] ?? '') : ($review['review_en'] ?? '')); ?></p>
+                        <p class="review-text"><?php echo e(($lang === 'ar') ? ($review['review_ar'] ?? '') : ($review['review_en'] ?? '')); ?></p>
                         <p class="review-name mb-0"><?php echo e($review['customer_name'] ?? ''); ?></p>
+                        <?php if (!empty($review['location'] ?? '')): ?>
+                        <p class="review-location text-muted small mb-0"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($review['location']); ?></p>
+                        <?php endif; ?>
                     </article>
+                    <?php endforeach; ?>
                 </div>
-                <?php endforeach; ?>
+                <div class="testimonial-controls">
+                    <button type="button" class="testimonial-nav" id="testimonial-prev" aria-label="<?php echo e(t('reviews_prev')); ?>"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div class="testimonial-dots" role="tablist" aria-label="<?php echo e(t('reviews_title')); ?>">
+                        <?php foreach ($testimonials as $tIndex => $review): ?>
+                        <button type="button" class="testimonial-dot<?php echo $tIndex === 0 ? ' is-active' : ''; ?>" data-slide="<?php echo (int) $tIndex; ?>" role="tab" aria-label="<?php echo (int) $tIndex + 1; ?>" aria-selected="<?php echo $tIndex === 0 ? 'true' : 'false'; ?>"></button>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="testimonial-nav" id="testimonial-next" aria-label="<?php echo e(t('reviews_next')); ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                <p class="text-center text-muted small mt-2 mb-0"><?php echo e(t('reviews_autoplay_note')); ?></p>
             </div>
             <?php else: ?>
             <div class="empty-state text-center">

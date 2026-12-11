@@ -23,6 +23,18 @@ if ($service !== null) {
     $quoteServiceId = (int) $service['id'];
 }
 
+if ($service === null) {
+    // Missing service: real HTTP 404 + custom 404 page (Phase 13).
+    http_response_code(404);
+    $pageTitle = t('notfound_title') . ' | ' . t('site_name');
+    require __DIR__ . '/includes/header.php';
+    require __DIR__ . '/includes/navbar.php';
+    require __DIR__ . '/includes/notfound-content.php';
+    require __DIR__ . '/includes/whatsapp.php';
+    require __DIR__ . '/includes/footer.php';
+    exit;
+}
+
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>

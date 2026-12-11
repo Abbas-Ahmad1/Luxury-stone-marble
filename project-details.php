@@ -35,6 +35,18 @@ if ($project !== null) {
         : [];
 }
 
+if ($project === null) {
+    // Missing project: real HTTP 404 + custom 404 page (Phase 13).
+    http_response_code(404);
+    $pageTitle = t('notfound_title') . ' | ' . t('site_name');
+    require __DIR__ . '/includes/header.php';
+    require __DIR__ . '/includes/navbar.php';
+    require __DIR__ . '/includes/notfound-content.php';
+    require __DIR__ . '/includes/whatsapp.php';
+    require __DIR__ . '/includes/footer.php';
+    exit;
+}
+
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>
@@ -93,7 +105,7 @@ require __DIR__ . '/includes/navbar.php';
                     <?php foreach ($relatedGallery as $index => $image): ?>
                     <div class="col-6 col-md-3">
                         <figure class="gallery-item">
-                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener" data-lightbox data-index="<?php echo (int) $index; ?>"
+                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
                                data-src="<?php echo e($image['image']); ?>"
                                data-caption="<?php echo e(loc_caption($image)); ?>">
                                 <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">

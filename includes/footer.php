@@ -35,7 +35,7 @@
                 <h3><?php echo e(t('footer_contact')); ?></h3>
                 <ul class="footer-links">
                     <li>
-                        <a href="<?php echo e(contact_whatsapp()); ?>" target="_blank" rel="noopener">
+                        <a href="<?php echo e(contact_whatsapp()); ?>" target="_blank" rel="noopener noreferrer">
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
                         </a>
                     </li>
@@ -45,11 +45,27 @@
                             <span dir="ltr"><?php echo e(contact_phone()); ?></span>
                         </a>
                     </li>
+                    <?php $footerLocation = site_setting($lang === 'ar' ? 'location_ar' : 'location_en', ''); ?>
+                    <?php if ($footerLocation !== ''): ?>
+                    <li>
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <?php echo e($footerLocation); ?>
+                    </li>
+                    <?php endif; ?>
+                    <?php foreach (['social_facebook' => 'fa-brands fa-facebook-f', 'social_instagram' => 'fa-brands fa-instagram', 'social_x' => 'fa-brands fa-x-twitter', 'social_linkedin' => 'fa-brands fa-linkedin-in'] as $sKey => $sIcon): ?>
+                        <?php $sUrl = site_setting($sKey, ''); ?>
+                        <?php if ($sUrl !== ''): ?>
+                        <li><a href="<?php echo e($sUrl); ?>" target="_blank" rel="noopener noreferrer"><i class="<?php echo e($sIcon); ?>" aria-hidden="true"></i> <?php echo e(ucfirst(str_replace('social_', '', $sKey))); ?></a></li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <?php echo date('Y'); ?> <?php echo e(t('site_name')); ?>. <?php echo e(t('footer_rights')); ?></p>
+            <p>&copy; <?php echo date('Y'); ?> <?php echo e(t('site_name')); ?>. <?php echo e(t('footer_rights')); ?>
+                <a href="privacy.php"><?php echo e(t('footer_privacy')); ?></a> &middot;
+                <a href="terms.php"><?php echo e(t('footer_terms')); ?></a>
+            </p>
         </div>
     </div>
 </footer>

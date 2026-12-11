@@ -348,3 +348,118 @@ a:hover { color: var(--gold); }
     .detail-image { height: 240px; }
     .project-meta dt { min-width: 100px; }
 }
+
+/* ==========================================================================
+   Project Update — Phases 1–16
+   Compact cards, testimonial slider, quote redesign, 404, responsive.
+   Palette unchanged: #202020 / #C6A15B / #FFFFFF / #F3EFE7.
+   ========================================================================== */
+
+section[id] { scroll-margin-top: 84px; }
+img { max-width: 100%; }
+
+/* --- Phase 1: navbar --- */
+.nav-admin-link { font-size: 0.88rem; opacity: 0.85; }
+.nav-admin-link:hover { opacity: 1; }
+.site-navbar .nav-link.active { border-bottom: 2px solid var(--gold); }
+
+/* --- Phase 2: compact hero --- */
+.hero { min-height: 62vh; padding: 4rem 0; }
+.hero-title { font-size: clamp(1.8rem, 4.5vw, 3.1rem); }
+
+/* --- Phase 3: compact services (5 per row on xl) --- */
+@media (min-width: 1200px) {
+    .col-xl-2-4 { flex: 0 0 20%; max-width: 20%; }
+}
+.service-card-compact .service-image img { height: 150px; }
+.service-card-compact { border: 1px solid var(--grey); }
+.service-card-compact:hover { border-color: var(--gold); box-shadow: 0 12px 28px rgba(198, 161, 91, 0.22); }
+.service-card-compact .service-body { padding: 1.6rem 1rem 1rem; }
+.service-card-compact .service-body h3 { font-size: 1.05rem; }
+.service-card-compact .service-body p { font-size: 0.92rem; }
+.service-card-compact .service-icon { width: 40px; height: 40px; bottom: -18px; font-size: 1rem; }
+
+/* --- Phase 4: compact projects --- */
+.project-image img { aspect-ratio: 16 / 10; height: auto; transition: transform 0.4s ease; }
+.project-card:hover .project-image img { transform: scale(1.06); }
+
+/* --- Phase 5: gallery 4:3, compact --- */
+.gallery-item img { aspect-ratio: 4 / 3; height: auto; }
+
+/* --- Phase 6: compact about --- */
+.about-image img { height: 360px; }
+
+/* --- Phase 7: testimonial slider (one card at a time) --- */
+.testimonial-slider { max-width: 760px; margin: 0 auto; }
+.testimonial-viewport { position: relative; }
+.testimonial-slide { text-align: center; padding: 2rem 1.5rem; }
+.testimonial-slide[hidden] { display: none; }
+.review-avatar {
+    width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--gold); margin: 0 auto 1rem; display: block;
+}
+.review-avatar-fallback {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--beige); color: var(--gold-dark); font-size: 1.6rem;
+}
+.review-text { font-size: 1.05rem; color: var(--text); }
+.review-location { margin-top: 0.25rem; }
+.testimonial-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+.testimonial-nav {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--gold); background: #fff; color: var(--gold-dark);
+    cursor: pointer; transition: background 0.25s ease, color 0.25s ease;
+}
+.testimonial-nav:hover, .testimonial-nav:focus { background: var(--gold); color: #fff; }
+.testimonial-dots { display: flex; gap: 0.5rem; }
+.testimonial-dot {
+    width: 10px; height: 10px; border-radius: 50%; border: 0;
+    background: var(--grey); cursor: pointer; padding: 0;
+}
+.testimonial-dot.is-active { background: var(--gold); width: 26px; border-radius: 999px; }
+
+/* --- Phase 8: compact quote form (2 columns on desktop) --- */
+.quote-card .form-control, .quote-card .form-select { min-height: 46px; border-radius: 0.6rem; }
+.quote-card .form-control:focus, .quote-card .form-select:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 0.2rem rgba(198, 161, 91, 0.25);
+}
+@media (min-width: 768px) {
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+}
+
+/* --- Phase 12: footer --- */
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+/* --- Phase 13: 404 --- */
+.notfound-section { padding: 5rem 0; }
+.notfound-number {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(5rem, 18vw, 9rem); font-weight: 700; line-height: 1;
+    color: var(--gold);
+    background: linear-gradient(135deg, #e8e5df, #c6a15b);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Phase 15: responsive (320 / 360 / 375 / 390 / 430 / 768 / 1024 / 1366 / 1920) --- */
+@media (max-width: 430px) {
+    .section { padding: 2.5rem 0; }
+    .hero { min-height: 52vh; padding: 2.75rem 0; }
+    .hero-description { font-size: 1rem; }
+    .service-card-compact .service-image img { height: 120px; }
+    .service-card-compact .service-body h3 { font-size: 0.98rem; }
+    .gallery-item img { height: auto; }
+    .about-image img { height: 240px; }
+    .testimonial-slide { padding: 1.5rem 0.75rem; }
+    .floating-btn { width: 48px; height: 48px; font-size: 1.25rem; }
+    .brand-name { font-size: 0.95rem; }
+    .site-footer { padding: 2.5rem 0 1rem; }
+}
+@media (max-width: 360px) {
+    .hero-actions .btn { padding: 0.6rem 1.1rem; font-size: 0.92rem; }
+    .service-card-compact .service-body { padding: 1.4rem 0.75rem 0.9rem; }
+}
+@media (min-width: 1920px) {
+    .container { max-width: 1440px; }
+}

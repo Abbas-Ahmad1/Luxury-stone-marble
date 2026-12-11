@@ -38,7 +38,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <p class="text-muted mb-0"><?php echo count($images); ?> image(s). The homepage shows the first 4 published images.</p>
-    <a class="btn btn-gold" href="add-gallery.php" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+    <a class="btn btn-primary-admin" href="add-gallery.php">
         <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Image
     </a>
 </div>

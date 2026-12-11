@@ -3,13 +3,13 @@
 ?>
 <div class="floating-actions" role="group" aria-label="<?php echo e(t('footer_contact')); ?>">
     <a class="floating-btn floating-whatsapp" href="<?php echo e(contact_whatsapp()); ?>"
-       target="_blank" rel="noopener" aria-label="WhatsApp"
-       data-bs-toggle="tooltip" data-bs-placement="left" title="WhatsApp">
+       target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       title="WhatsApp">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
     </a>
     <a class="floating-btn floating-phone" href="<?php echo e(contact_tel()); ?>"
-       aria-label="<?php echo e(contact_phone()); ?>"
-       data-bs-toggle="tooltip" data-bs-placement="left" title="<?php echo e(contact_phone()); ?>">
+       aria-label="Call <?php echo e(contact_phone()); ?>"
+       title="<?php echo e(contact_phone()); ?>">
         <i class="fa-solid fa-phone" aria-hidden="true"></i>
     </a>
 </div>

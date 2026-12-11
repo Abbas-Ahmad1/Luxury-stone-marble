@@ -92,7 +92,7 @@ require __DIR__ . '/includes/admin-header.php';
     <div class="alert alert-danger" role="alert"><?php echo e($errors['form']); ?></div>
 <?php endif; ?>
 
-<div class="admin-card">
+<div class="admin-card admin-form-card">
     <form method="post" action="edit-service.php?id=<?php echo (int) $id; ?>" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
         <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
@@ -141,7 +141,7 @@ require __DIR__ . '/includes/admin-header.php';
             </div>
         </div>
         <div class="mt-4 d-flex gap-2">
-            <button class="btn btn-gold" type="submit" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">Save Changes</button>
+            <button class="btn btn-primary-admin" type="submit">Save Changes</button>
             <a class="btn btn-outline-secondary" href="services.php">Cancel</a>
         </div>
     </form>

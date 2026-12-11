@@ -17,7 +17,10 @@ $adminPageTitle = $adminPageTitle ?? 'Admin';
     <title><?php echo e($adminPageTitle); ?> — Admin | <?php echo e(admin_get_setting('business_name_en', 'Stone & Marble Specialist')); ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link href="assets/css/admin.css" rel="stylesheet">
+    <link href="assets/css/admin-forms.css" rel="stylesheet">
 </head>
 <body class="admin-body">
 <div class="admin-shell">
@@ -36,9 +39,9 @@ $adminPageTitle = $adminPageTitle ?? 'Admin';
                 ['services.php', 'services', 'fa-solid fa-border-all', 'Services'],
                 ['projects.php', 'projects', 'fa-solid fa-building', 'Projects'],
                 ['gallery.php', 'gallery', 'fa-solid fa-images', 'Gallery'],
+                ['testimonials.php', 'testimonials', 'fa-solid fa-star', 'Testimonials'],
                 ['quotations.php', 'quotations', 'fa-solid fa-file-invoice', 'Quotations'],
                 ['messages.php', 'messages', 'fa-solid fa-envelope', 'Messages'],
-                ['testimonials.php', 'testimonials', 'fa-solid fa-star', 'Testimonials'],
                 ['settings.php', 'settings', 'fa-solid fa-gear', 'Settings'],
             ];
             foreach ($navItems as [$href, $key, $icon, $label]) {
@@ -57,7 +60,7 @@ $adminPageTitle = $adminPageTitle ?? 'Admin';
             ?>
         </nav>
         <div class="admin-sidebar-foot">
-            <a class="admin-nav-link" href="../index.php" target="_blank" rel="noopener">
+            <a class="admin-nav-link" href="../index.php" target="_blank" rel="noopener noreferrer">
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 <span>View Website</span>
             </a>

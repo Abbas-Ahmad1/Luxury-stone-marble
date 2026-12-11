@@ -9,7 +9,7 @@
     <div class="alert alert-danger" role="alert"><?php echo e($errors['form']); ?></div>
 <?php endif; ?>
 
-<div class="admin-card">
+<div class="admin-card admin-form-card">
     <form method="post" action="<?php echo e($formAction); ?>" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
         <?php if ($isEdit): ?>
@@ -78,7 +78,7 @@
             </div>
         </div>
         <div class="mt-4 d-flex gap-2">
-            <button class="btn btn-gold" type="submit" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;"><?php echo $isEdit ? 'Save Changes' : 'Save Project'; ?></button>
+            <button class="btn btn-primary-admin" type="submit"><?php echo $isEdit ? 'Save Changes' : 'Save Project'; ?></button>
             <a class="btn btn-outline-secondary" href="projects.php">Cancel</a>
         </div>
     </form>

@@ -136,6 +136,8 @@ CREATE TABLE IF NOT EXISTS messages (
 CREATE TABLE IF NOT EXISTS testimonials (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     customer_name VARCHAR(150) NOT NULL,
+    image VARCHAR(255) NULL,
+    location VARCHAR(150) NULL,
     review_ar TEXT NOT NULL,
     review_en TEXT NOT NULL,
     rating TINYINT NULL,

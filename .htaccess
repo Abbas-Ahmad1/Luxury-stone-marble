@@ -5,6 +5,9 @@
 
 Options -Indexes
 
+# Custom 404 page — shows 404.php with a real HTTP 404 status.
+ErrorDocument 404 /stone-marble/404.php
+
 # Never serve the database dump or environment files over HTTP.
 <FilesMatch "\.(sql|env|log)$">
     Require all denied

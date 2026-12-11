@@ -58,7 +58,7 @@ require __DIR__ . '/includes/navbar.php';
                 <?php foreach ($images as $index => $image): ?>
                 <div class="col-6 col-md-4 col-lg-3">
                     <figure class="gallery-item">
-                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener" data-lightbox data-index="<?php echo (int) $index; ?>"
+                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
                            data-src="<?php echo e($image['image']); ?>"
                            data-caption="<?php echo e(loc_caption($image)); ?>">
                             <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">

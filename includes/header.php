@@ -24,10 +24,16 @@ $pageDescription = $pageDescription ?? site_setting($seoDescKey, t('site_tagline
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <!-- Arabic + Latin typography -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Brand favicon (same on every page) -->
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon-192x192.png">
     <!-- Site styles -->
     <link href="assets/css/style.css" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
     <!-- GSAP (animations are optional — main.js guards against its absence) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>

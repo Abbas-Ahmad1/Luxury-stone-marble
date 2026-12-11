@@ -72,7 +72,10 @@ if (!$blocked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <title>Admin Setup — Stone &amp; Marble Specialist</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link href="assets/css/admin.css" rel="stylesheet">
+    <link href="assets/css/admin-forms.css" rel="stylesheet">
 </head>
 <body>
 <div class="admin-login-wrap">
@@ -91,6 +94,7 @@ if (!$blocked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <?php elseif ($success): ?>
             <div class="alert alert-success" role="alert">
                 Admin account <strong><?php echo e($username); ?></strong> was created.
+                Only the password hash is stored in MySQL — the password itself is not saved anywhere.
             </div>
             <div class="alert alert-danger" role="alert">
                 <strong>Important:</strong> delete <code>admin/setup.php</code> from the
@@ -108,6 +112,8 @@ if (!$blocked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             <?php if ($error !== ''): ?>
                 <div class="alert alert-danger" role="alert"><?php echo e($error); ?></div>
             <?php endif; ?>
+            <p class="text-muted">You can choose your own password, or generate a strong random one
+                and save it now — it is shown only here, never in code or on GitHub.</p>
             <form method="post" action="setup.php" novalidate>
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                 <div class="mb-3">
@@ -117,20 +123,65 @@ if (!$blocked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Password</label>
-                    <input class="form-control" type="password" id="password" name="password"
-                           required autocomplete="new-password">
+                    <div class="input-group">
+                        <input class="form-control" type="text" id="password" name="password"
+                               required autocomplete="new-password">
+                        <button class="btn btn-outline-secondary" type="button" id="generatePassword">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i> Generate strong password
+                        </button>
+                    </div>
+                    <div class="form-text">At least 10 characters, with a lowercase letter, an uppercase letter and a number.</div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password_confirm">Confirm password</label>
                     <input class="form-control" type="password" id="password_confirm" name="password_confirm"
                            required autocomplete="new-password">
                 </div>
-                <button class="btn w-100" type="submit" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+                <div class="mb-3">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" id="copyPassword">Copy password</button>
+                    <span class="form-success d-none ms-2" id="copyDone">Copied — save it now.</span>
+                </div>
+                <button class="btn btn-primary-admin w-100" type="submit">
                     Create Admin Account
                 </button>
             </form>
         <?php endif; ?>
     </div>
 </div>
+<script>
+(function () {
+    var pw = document.getElementById('password');
+    var confirm = document.getElementById('password_confirm');
+    var gen = document.getElementById('generatePassword');
+    var copyBtn = document.getElementById('copyPassword');
+    var done = document.getElementById('copyDone');
+    if (gen && pw && confirm) {
+        gen.addEventListener('click', function () {
+            var chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789!@#$%&*';
+            var out = '';
+            var cryptoObj = window.crypto || window.msCrypto;
+            var rand = new Uint32Array(16);
+            cryptoObj.getRandomValues(rand);
+            for (var i = 0; i < 16; i++) { out += chars[rand[i] % chars.length]; }
+            pw.value = out;
+            confirm.value = out;
+            pw.focus();
+        });
+    }
+    if (copyBtn && pw) {
+        copyBtn.addEventListener('click', function () {
+            var val = pw.value || '';
+            if (!val) { return; }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(function () { if (done) { done.classList.remove('d-none'); } });
+            } else {
+                pw.select();
+                document.execCommand('copy');
+                if (done) { done.classList.remove('d-none'); }
+            }
+        });
+    }
+})();
+</script>
 </body>
 </html>

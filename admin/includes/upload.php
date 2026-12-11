@@ -7,7 +7,7 @@
  * - Max file size: 2 MB.
  * - Random filename (32 hex chars) — the original filename is never used,
  *   so no executable or path-traversal name can reach the disk.
- * - Stored under uploads/<subdir>/ (services, projects, gallery, logo).
+ * - Stored under uploads/<subdir>/ (services, projects, gallery, logo, testimonials).
  * - On replace, the old file is deleted only if it really lives inside
  *   the uploads directory.
  */
@@ -19,7 +19,7 @@ define('ADMIN_UPLOAD_MAX_BYTES', 2 * 1024 * 1024); // 2 MB
 /** @return array{path: string|null, error: string|null} */
 function admin_upload_image(array $file, string $subdir, ?string $oldPath = null): array
 {
-    $allowedSubdirs = ['services', 'projects', 'gallery', 'logo'];
+    $allowedSubdirs = ['services', 'projects', 'gallery', 'logo', 'testimonials'];
     if (!in_array($subdir, $allowedSubdirs, true)) {
         return ['path' => null, 'error' => 'Invalid upload folder.'];
     }

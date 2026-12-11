@@ -220,3 +220,107 @@
         });
     });
 })();
+
+/**
+ * Project Update — Phases 7 + 16.
+ * - Testimonial slider: one card, autoplay every 20s, prev/next, dots,
+ *   pause on hover/focus, keyboard arrows, GSAP fade when available.
+ * - GSAP ScrollTrigger reveals for service/project/gallery cards.
+ * - Active navbar link while scrolling the homepage sections.
+ * All guarded: works with no GSAP, no slider, and reduced motion.
+ */
+(function () {
+    'use strict';
+
+    var prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        /* --- Testimonial slider --- */
+        var slider = document.getElementById('testimonial-slider');
+        if (slider) {
+            var slides = Array.prototype.slice.call(slider.querySelectorAll('.testimonial-slide'));
+            var dots = Array.prototype.slice.call(slider.querySelectorAll('.testimonial-dot'));
+            var prevBtn = document.getElementById('testimonial-prev');
+            var nextBtn = document.getElementById('testimonial-next');
+            var current = 0;
+            var timer = null;
+            var delay = parseInt(slider.getAttribute('data-autoplay'), 10) || 20000;
+            var paused = false;
+
+            var show = function (index) {
+                if (!slides.length) { return; }
+                current = (index + slides.length) % slides.length;
+                slides.forEach(function (slide, i) {
+                    var active = i === current;
+                    slide.classList.toggle('is-active', active);
+                    slide.hidden = !active;
+                    slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+                });
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('is-active', i === current);
+                    dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
+                });
+                if (!prefersReducedMotion && window.gsap) {
+                    window.gsap.fromTo(slides[current], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', clearProps: 'all' });
+                }
+            };
+            var start = function () {
+                stop();
+                if (slides.length > 1 && !prefersReducedMotion) {
+                    timer = window.setInterval(function () { if (!paused) { show(current + 1); } }, delay);
+                }
+            };
+            var stop = function () { if (timer) { window.clearInterval(timer); timer = null; } };
+            if (prevBtn) { prevBtn.addEventListener('click', function () { show(current - 1); start(); }); }
+            if (nextBtn) { nextBtn.addEventListener('click', function () { show(current + 1); start(); }); }
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () { show(i); start(); });
+            });
+            slider.addEventListener('mouseenter', function () { paused = true; });
+            slider.addEventListener('mouseleave', function () { paused = false; });
+            slider.addEventListener('focusin', function () { paused = true; });
+            slider.addEventListener('focusout', function () { paused = false; });
+            slider.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); start(); }
+                if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); start(); }
+            });
+            start();
+        }
+
+        /* --- GSAP ScrollTrigger: staggered card reveals (only where useful) --- */
+        if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+            var groups = ['.service-grid .service-card', '.project-card', '.gallery-item'];
+            groups.forEach(function (selector) {
+                var els = document.querySelectorAll(selector);
+                if (!els.length) { return; }
+                window.gsap.from(els, {
+                    y: 28, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out',
+                    clearProps: 'all',
+                    scrollTrigger: { trigger: els[0].closest('section'), start: 'top 85%' }
+                });
+            });
+        }
+
+        /* --- Active navbar link on scroll (homepage sections) --- */
+        var navLinks = document.querySelectorAll('.site-navbar .nav-link[href^="#"], .site-navbar .nav-link[href^="index.php#"]');
+        var sections = [];
+        navLinks.forEach(function (link) {
+            var hash = link.getAttribute('href').split('#')[1];
+            var sec = hash && document.getElementById(hash);
+            if (sec) { sections.push({ link: link, section: sec }); }
+        });
+        if (sections.length && 'IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) { return; }
+                    sections.forEach(function (item) {
+                        item.link.classList.toggle('active', item.section === entry.target);
+                    });
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            sections.forEach(function (item) { observer.observe(item.section); });
+        }
+    });
+})();

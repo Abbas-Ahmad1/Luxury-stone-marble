@@ -70,7 +70,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <title>Admin Login — <?php echo e(admin_get_setting('business_name_en', 'Stone & Marble Specialist')); ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="../assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link href="assets/css/admin.css" rel="stylesheet">
+    <link href="assets/css/admin-forms.css" rel="stylesheet">
 </head>
 <body>
 <div class="admin-login-wrap">
@@ -94,10 +97,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             </div>
             <div class="mb-3">
                 <label class="form-label" for="password">Password</label>
-                <input class="form-control" type="password" id="password" name="password"
-                       required autocomplete="current-password">
+                <div class="input-group">
+                    <input class="form-control" type="password" id="password" name="password"
+                           required autocomplete="current-password">
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword"
+                            aria-label="Show password" aria-pressed="false">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
-            <button class="btn btn-gold w-100" type="submit" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+            <button class="btn btn-primary-admin w-100" type="submit">
                 <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login
             </button>
         </form>
@@ -105,6 +114,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         <p class="text-center mt-3 mb-0">
             <a href="../index.php">&larr; Back to website</a>
         </p>
+        <script>
+        (function () {
+            var btn = document.getElementById('togglePassword');
+            var input = document.getElementById('password');
+            if (!btn || !input) { return; }
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                btn.querySelector('i').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+            });
+        })();
+        </script>
     </div>
 </div>
 </body>

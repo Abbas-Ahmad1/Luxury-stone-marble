@@ -216,7 +216,7 @@ require __DIR__ . '/includes/admin-header.php';
         </div>
     </div>
 
-    <button class="btn btn-gold" type="submit" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">Save Settings</button>
+    <button class="btn btn-primary-admin" type="submit">Save Settings</button>
 </form>
 
 <?php require __DIR__ . '/includes/admin-footer.php'; ?>

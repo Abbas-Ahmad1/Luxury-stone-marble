@@ -21,6 +21,7 @@ $stats = [
     'quotations_total' => (int) $pdo->query('SELECT COUNT(*) FROM quotations')->fetchColumn(),
     'messages_unread' => (int) $pdo->query('SELECT COUNT(*) FROM messages WHERE is_read = 0')->fetchColumn(),
     'testimonials' => (int) $pdo->query('SELECT COUNT(*) FROM testimonials')->fetchColumn(),
+    'testimonials_published' => (int) $pdo->query("SELECT COUNT(*) FROM testimonials WHERE status = 'published'")->fetchColumn(),
 ];
 
 $byStatus = [];
@@ -56,10 +57,10 @@ require __DIR__ . '/includes/admin-header.php';
         ['Gallery Images', $stats['gallery'], 'Total images', 'fa-solid fa-images', 'gallery.php'],
         ['New Quotations', $stats['quotations_new'], $stats['quotations_total'] . ' total', 'fa-solid fa-file-invoice', 'quotations.php'],
         ['Unread Messages', $stats['messages_unread'], 'Total messages', 'fa-solid fa-envelope', 'messages.php'],
-        ['Testimonials', $stats['testimonials'], 'Total reviews', 'fa-solid fa-star', 'testimonials.php'],
+        ['Testimonials', $stats['testimonials'], $stats['testimonials_published'] . ' published', 'fa-solid fa-star', 'testimonials.php'],
     ];
     foreach ($cards as [$label, $number, $sub, $icon, $link]) {
-        echo '<div class="col-6 col-lg-4 col-xl-2"><div class="admin-card">';
+        echo '<div class="col-6 col-lg-4 col-xl-2"><div class="admin-card admin-form-card">';
         echo '<div class="d-flex justify-content-between align-items-start">';
         echo '<span class="admin-stat-number">' . (int) $number . '</span>';
         echo '<i class="' . e($icon) . ' admin-stat-icon" aria-hidden="true"></i></div>';
@@ -73,7 +74,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="row g-3">
     <div class="col-lg-5">
-        <div class="admin-card">
+        <div class="admin-card admin-form-card">
             <h2 class="h5 mb-3">Quotations by Status</h2>
             <?php if ($stats['quotations_total'] === 0): ?>
                 <p class="text-muted mb-0">No quotations yet. When customers submit the
@@ -94,7 +95,7 @@ require __DIR__ . '/includes/admin-header.php';
     </div>
 
     <div class="col-lg-7">
-        <div class="admin-card">
+        <div class="admin-card admin-form-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h5 mb-0">Recent Quotations</h2>
                 <a href="quotations.php" class="btn btn-sm btn-outline-secondary">View all</a>
@@ -127,7 +128,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="row g-3 mt-1">
     <div class="col-12">
-        <div class="admin-card">
+        <div class="admin-card admin-form-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h5 mb-0">Recent Messages</h2>
                 <a href="messages.php" class="btn btn-sm btn-outline-secondary">View all</a>

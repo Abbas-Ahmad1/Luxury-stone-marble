@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Admin forms — shared stylesheet (Project Update Phase 9).
+   Included on EVERY admin page via admin-header.php (and login/setup).
+   Use these classes on all admin forms; do NOT duplicate form styles
+   across admin pages.
+   Palette: white form background, light grey borders, gold focus border,
+   dark text, red validation errors, green success messages.
+   ========================================================================== */
+
+.admin-form-card {
+    background: #fff;
+    border: 1px solid #e8e5df;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 18px rgba(32, 32, 32, 0.05);
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #2b2b2b;
+    margin-bottom: 0.4rem;
+}
+
+/* Consistent input heights, radius, font size, padding, focus + error states */
+.admin-form-card .form-control,
+.admin-form-card .form-select,
+.form-control,
+.form-select {
+    min-height: 46px;
+    border: 1px solid #d8d4cc;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.85rem;
+    color: #2b2b2b;
+    background: #fff;
+    width: 100%;
+}
+.admin-form-card .form-control:focus,
+.admin-form-card .form-select:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: #c6a15b;
+    box-shadow: 0 0 0 0.2rem rgba(198, 161, 91, 0.25);
+    outline: 0;
+}
+.admin-form-card .form-control.is-invalid,
+.admin-form-card .form-select.is-invalid,
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #b3261e;
+    box-shadow: 0 0 0 0.2rem rgba(179, 38, 30, 0.15);
+}
+
+.form-textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-file {
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+}
+
+.form-error {
+    color: #b3261e;
+    font-size: 0.88rem;
+    margin-top: 0.35rem;
+}
+.admin-form-card .invalid-feedback,
+.invalid-feedback.d-block {
+    color: #b3261e;
+    font-size: 0.88rem;
+}
+
+.form-success {
+    color: #137333;
+    background: #e6f4ea;
+    border: 1px solid #a8dab5;
+    border-radius: 0.6rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+}
+
+.btn-primary-admin {
+    background: #c6a15b;
+    border: 1px solid #c6a15b;
+    color: #202020;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+.btn-primary-admin:hover,
+.btn-primary-admin:focus {
+    background: #a9863f;
+    border-color: #a9863f;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-secondary-admin {
+    background: transparent;
+    border: 1px solid #d8d4cc;
+    color: #2b2b2b;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+}
+.btn-secondary-admin:hover,
+.btn-secondary-admin:focus {
+    border-color: #c6a15b;
+    color: #a9863f;
+}
+
+.image-preview {
+    display: block;
+    max-width: 160px;
+    max-height: 120px;
+    object-fit: cover;
+    border: 1px solid #e8e5df;
+    border-radius: 0.6rem;
+}
+
+/* Switches / checkboxes */
+.admin-form-card .form-check-input { width: 1.15rem; height: 1.15rem; }
+.admin-form-card .form-check-input:checked {
+    background-color: #c6a15b;
+    border-color: #c6a15b;
+}
+
+/* Form sections */
+.form-section {
+    border-top: 1px solid #e8e5df;
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+}
+.form-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #202020;
+    margin-bottom: 1rem;
+}
+
+/* Responsive admin tables: keep the Bootstrap horizontal scroll, but
+   tighten padding and font size so tables stay usable on small screens. */
+@media (max-width: 767px) {
+    .admin-form-card { padding: 1rem; }
+    .admin-table-wrap table { font-size: 0.88rem; }
+    .admin-table-wrap th,
+    .admin-table-wrap td { padding: 0.5rem 0.6rem; white-space: normal; }
+    .admin-table-wrap .btn-sm { padding: 0.3rem 0.55rem; font-size: 0.82rem; }
+}

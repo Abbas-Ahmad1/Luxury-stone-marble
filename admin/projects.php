@@ -38,7 +38,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <p class="text-muted mb-0"><?php echo count($projects); ?> project(s). Published projects appear on the website.</p>
-    <a class="btn btn-gold" href="add-project.php" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+    <a class="btn btn-primary-admin" href="add-project.php">
         <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Project
     </a>
 </div>
@@ -76,7 +76,7 @@ require __DIR__ . '/includes/admin-header.php';
                             </td>
                             <td class="text-nowrap">
                                 <a class="btn btn-sm btn-outline-secondary" href="edit-project.php?id=<?php echo (int) $p['id']; ?>">Edit</a>
-                                <a class="btn btn-sm btn-outline-secondary" href="../project-details.php?id=<?php echo (int) $p['id']; ?>" target="_blank" rel="noopener">View</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="../project-details.php?id=<?php echo (int) $p['id']; ?>" target="_blank" rel="noopener noreferrer">View</a>
                                 <form class="d-inline" method="post" action="projects.php" data-confirm="Delete this project? This cannot be undone.">
                                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                                     <input type="hidden" name="action" value="delete">

@@ -5,6 +5,101 @@
 **Contact:** +966500109562 (WhatsApp and telephone)
 **Stack:** PHP 8+, MySQL (PDO), Bootstrap 5, Font Awesome, GSAP. No React / Laravel / Node.js.
 
+## Project Update — UI/UX redesign, GSAP, admin dashboard & new features
+
+This update (Dec 2026) inspected the existing 59-file site, fixed the real
+problems found, and implemented the 17-phase update — without rewriting the
+project and without deleting any database records.
+
+### Audit findings (problems found in the existing site)
+- Navbar had no Testimonials link and no Admin Login link; the Home link was
+  hard-coded active on every page.
+- Hero was 78vh tall (70vh on mobile) — too tall, especially on mobile.
+- Service images were 220px tall with only 3 cards per row; no compact layout.
+- Homepage project cards had no View Details button.
+- Homepage gallery images used a fixed 220px height, not a consistent 4:3 ratio.
+- Testimonials were a static grid — no slider, no autoplay, no customer image
+  and no location (the `testimonials` table had neither column, and the admin
+  form had no image/location fields).
+- Quotation form was a single-column modal.
+- Admin forms had no shared stylesheet; gold button styles were duplicated
+  inline in 11 files. Admin nav order did not match the brief, and the
+  dashboard had no Published Testimonials statistic.
+- Admin login had no show/hide password toggle; setup had no password
+  generator.
+- WhatsApp/phone links used `rel="noopener"` only (missing `noreferrer`) and
+  the floating WhatsApp button had only a generic "WhatsApp" label.
+- Footer had no Privacy Policy / Terms links and no location/social links.
+- There was no custom 404 page, no `ErrorDocument`, and missing
+  service/project records returned HTTP 200 with an empty state.
+- There was no favicon anywhere on the site.
+
+### What changed (per phase)
+1. **Navbar** — Testimonials anchor + subtle Admin Login link, active-link
+   detection, smooth scroll to homepage sections on index.php.
+2. **Hero** — compact (62vh desktop / 52vh mobile), exact headings
+   جمال الحجر.. وفخامة الرخام / "The Beauty of Stone. The Luxury of Marble."
+3. **Services** — compact cards, 150px images, 5/row on desktop, 2 tablet,
+   2 mobile, gold hover border, equal heights.
+4. **Projects** — compact 16:10 thumbnails, hover zoom, View Details button.
+5. **Gallery** — homepage still EXACTLY 4 images, now 4:3 aspect, lightbox.
+6. **About** — compact two-column, 360px photo, View Services button.
+7. **Testimonials** — auto slider (20s autoplay, prev/next, dots, pause on
+   hover/focus, keyboard arrows, GSAP fade), published only, empty state if
+   none, no fake reviews. New DB columns `testimonials.image` /
+   `testimonials.location` + admin image upload (see migration below).
+8. **Quotation form** — compact single card, 2 columns on desktop, 1 on
+   mobile, gold focus, server validation / PDO / CSRF / rate limit unchanged.
+9. **Admin** — new shared `admin/assets/css/admin-forms.css`
+   (`.admin-form-card`, `.form-group`, `.form-label`, `.form-control`,
+   `.form-select`, `.form-textarea`, `.form-file`, `.form-error`,
+   `.form-success`, `.btn-primary-admin`, `.btn-secondary-admin`,
+   `.image-preview`) used on all admin forms; nav order fixed; dashboard
+   now shows Published Testimonials.
+10. **Admin login/setup** — show/hide password on login; setup has a
+    "Generate strong password" button + copy button. Password is stored
+    only as a hash; setup is disabled once an admin exists; delete
+    `admin/setup.php` after creating the admin.
+11. **WhatsApp/phone** — `rel="noopener noreferrer"` everywhere, proper
+    aria-labels, floating buttons on all 7 public pages, no JS blocking
+    navigation. Links: https://wa.me/966500109562 and tel:+966500109562.
+12. **Footer** — compact 4 columns, location + social from Settings,
+    Privacy Policy + Terms links (new `privacy.php`, `terms.php`).
+13. **404** — new `404.php` + `includes/notfound-content.php`, HTTP 404
+    status, `.htaccess` ErrorDocument, missing service/project also 404.
+14. **Favicon** — gold gem on charcoal: `assets/favicon.svg`,
+    `favicon.ico`, `favicon-32x32.png`, `favicon-192x192.png`,
+    `apple-touch-icon.png`, linked in public + admin headers.
+15. **Responsive** — audited at 320/360/375/390/430/768/1024/1366/1920:
+    no horizontal scroll, compact hero, 2-col gallery on mobile,
+    responsive admin sidebar + tables.
+16. **GSAP** — ScrollTrigger staggered reveals for service/project/gallery
+    cards, testimonial transitions, hero entrance; respects
+    `prefers-reduced-motion`.
+17. **Testing** — static verification only (no PHP/MySQL in this workspace):
+    see "Project Update — verification" below.
+
+### Database changes
+- Fresh installs: `database.sql` now creates `testimonials.image` and
+  `testimonials.location` columns.
+- Existing installs: run `database/migrations/001_testimonials_image_location.sql`
+  once in phpMyAdmin. It adds each column only if missing and never deletes
+  any record. No other table changed; no records deleted.
+
+### Project Update — verification (static only)
+- Language keys: ar/en both 166, identical, unique; all 132 `t()` keys used
+  exist in both files.
+- No TODO/FIXME markers in code; 31 `->prepare(` calls, no user input in SQL strings.
+- All `require/include __DIR__` paths resolve; all public-page href targets exist.
+- Homepage gallery still exactly 4 (`array_slice(..., 0, 4)`); testimonial
+  autoplay `data-autoplay="20000"`; 404 sends HTTP 404; favicon linked in
+  public + admin headers.
+- JS brace/paren/bracket balance 0; CSS/JS appended, no files rewritten whole.
+- **Not verified live:** no PHP, MySQL or Docker in this workspace, so no
+  `php -l`, database import, page load, quote submission, admin login or
+  upload was run. Test on XAMPP after importing `database.sql` (and the
+  migration above on an existing database).
+
 ## Stage 1 — what was built
 
 Stage 1 is the foundation only: database, bilingual core, layout and theme.

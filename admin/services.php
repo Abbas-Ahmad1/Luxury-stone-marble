@@ -38,7 +38,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <p class="text-muted mb-0"><?php echo count($services); ?> service(s). Published services appear on the website.</p>
-    <a class="btn btn-gold" href="add-service.php" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+    <a class="btn btn-primary-admin" href="add-service.php">
         <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Service
     </a>
 </div>
@@ -74,7 +74,7 @@ require __DIR__ . '/includes/admin-header.php';
                             <td><?php echo (int) $s['sort_order']; ?></td>
                             <td class="text-nowrap">
                                 <a class="btn btn-sm btn-outline-secondary" href="edit-service.php?id=<?php echo (int) $s['id']; ?>">Edit</a>
-                                <a class="btn btn-sm btn-outline-secondary" href="../service-details.php?id=<?php echo (int) $s['id']; ?>" target="_blank" rel="noopener">View</a>
+                                <a class="btn btn-sm btn-outline-secondary" href="../service-details.php?id=<?php echo (int) $s['id']; ?>" target="_blank" rel="noopener noreferrer">View</a>
                                 <form class="d-inline" method="post" action="services.php" data-confirm="Delete this service? This cannot be undone.">
                                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                                     <input type="hidden" name="action" value="delete">

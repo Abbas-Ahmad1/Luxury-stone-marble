@@ -17,8 +17,8 @@ $quoteSelected = (int) ($quoteServiceId ?? (old('service_id', '') !== '' ? (int)
 $quoteShow = !empty($quoteErrors) || $quoteOk || !empty($_GET['quote']);
 ?>
 <div class="modal fade" id="quote-modal" tabindex="-1" aria-labelledby="quote-modal-label" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content quote-card">
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="quote-modal-label"><?php echo e(t('quote_title')); ?></h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo e(t('quote_close')); ?>"></button>
@@ -55,6 +55,7 @@ $quoteShow = !empty($quoteErrors) || $quoteOk || !empty($_GET['quote']);
                         <input type="text" id="quote-website" name="website" value="" tabindex="-1" autocomplete="off">
                     </div>
 
+                    <div class="quote-grid">
                     <div class="mb-3">
                         <label class="form-label" for="quote-name"><?php echo e(t('form_name')); ?> *</label>
                         <input class="form-control <?php echo isset($quoteErrors['full_name']) ? 'is-invalid' : ''; ?>"
@@ -104,6 +105,7 @@ $quoteShow = !empty($quoteErrors) || $quoteOk || !empty($_GET['quote']);
                         <?php endif; ?>
                     </div>
 
+                    </div>
                     <div class="mb-3">
                         <label class="form-label" for="quote-details"><?php echo e(t('form_details')); ?> *</label>
                         <textarea class="form-control <?php echo isset($quoteErrors['project_details']) ? 'is-invalid' : ''; ?>"
@@ -120,7 +122,7 @@ $quoteShow = !empty($quoteErrors) || $quoteOk || !empty($_GET['quote']);
                     <button type="submit" class="btn btn-gold" id="quote-submit-btn">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo e(t('form_submit')); ?>
                     </button>
-                    <a class="btn btn-outline-dark" href="<?php echo e(BUSINESS_WHATSAPP); ?>" target="_blank" rel="noopener">
+                    <a class="btn btn-outline-dark" href="<?php echo e(BUSINESS_WHATSAPP); ?>" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <?php echo e(t('quote_whatsapp')); ?>
                     </a>
                 </div>

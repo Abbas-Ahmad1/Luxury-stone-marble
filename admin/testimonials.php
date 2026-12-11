@@ -15,6 +15,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
     && ($_POST['action'] ?? '') === 'delete'
     && csrf_verify($_POST['csrf_token'] ?? null)) {
     $id = (int) ($_POST['id'] ?? 0);
+    $row = $pdo->prepare('SELECT image FROM testimonials WHERE id = :id');
+    $row->execute([':id' => $id]);
+    $old = $row->fetch();
+    if ($old && !empty($old['image'])) {
+        require_once __DIR__ . '/includes/upload.php';
+        admin_delete_upload((string) $old['image']);
+    }
     $pdo->prepare('DELETE FROM testimonials WHERE id = :id')->execute([':id' => $id]);
     admin_flash('success', 'Testimonial deleted.');
     redirect('testimonials.php');
@@ -29,7 +36,7 @@ require __DIR__ . '/includes/admin-header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <p class="text-muted mb-0"><?php echo count($testimonials); ?> testimonial(s). Only published testimonials appear on the website.</p>
-    <a class="btn btn-gold" href="add-testimonial.php" style="background:#c6a15b;border-color:#c6a15b;color:#202020;font-weight:600;">
+    <a class="btn btn-primary-admin" href="add-testimonial.php">
         <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Testimonial
     </a>
 </div>
@@ -46,7 +53,13 @@ require __DIR__ . '/includes/admin-header.php';
                 <tbody>
                     <?php foreach ($testimonials as $t): ?>
                         <tr>
-                            <td><strong><?php echo e($t['customer_name']); ?></strong></td>
+                            <td>
+                                <?php if (!empty($t['image'])): ?>
+                                <img class="admin-thumb me-2" src="<?php echo e(admin_img($t['image'])); ?>" alt="">
+                                <?php endif; ?>
+                                <strong><?php echo e($t['customer_name']); ?></strong>
+                                <?php if (!empty($t['location'])): ?><br><small class="text-muted"><?php echo e($t['location']); ?></small><?php endif; ?>
+                            </td>
                             <td style="max-width:340px;"><?php echo nl2br(e($t['review_en'])); ?></td>
                             <td>
                                 <?php if ($t['rating'] !== null): ?>
