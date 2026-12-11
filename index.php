@@ -28,6 +28,7 @@ require __DIR__ . '/includes/home-data.php';
 $home = get_home_data();
 $projects = $home['projects'];
 $gallery = array_slice($home['gallery'], 0, 4); // homepage: exactly 4
+$hero = hero_data(); // DB-driven hero image + title + description
 
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
@@ -35,7 +36,7 @@ require __DIR__ . '/includes/navbar.php';
 
 <main>
     <!-- 2. HERO -->
-    <section class="hero" id="home" style="background-image: linear-gradient(rgba(32,32,32,0.72), rgba(32,32,32,0.55)), url('<?php echo e(IMG_HERO); ?>');">
+    <section class="hero" id="home" style="background-image: linear-gradient(rgba(32,32,32,0.72), rgba(32,32,32,0.55)), url('<?php echo e($hero['image']); ?>');">
         <div class="hero-marble" aria-hidden="true">
             <span class="marble-block marble-block-1"></span>
             <span class="marble-block marble-block-2"></span>
@@ -45,8 +46,8 @@ require __DIR__ . '/includes/navbar.php';
             <div class="row align-items-center g-4">
                 <div class="col-lg-8">
                     <span class="hero-badge"><?php echo e(t('hero_badge')); ?></span>
-                    <h1 class="hero-title"><?php echo e(t('hero_title')); ?></h1>
-                    <p class="hero-description"><?php echo e(t('hero_description')); ?></p>
+                    <h1 class="hero-title"><?php echo e($hero['title']); ?></h1>
+                    <p class="hero-description"><?php echo e($hero['description']); ?></p>
                     <div class="hero-actions">
                         <button type="button" class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#quote-modal">
                             <?php echo e(t('hero_cta_quote')); ?>
@@ -69,19 +70,27 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach (array_slice($projects, 0, 4) as $project): ?>
-                <div class="col-md-6 col-lg-3">
-                    <article class="project-card reveal h-100">
-                        <div class="project-image">
-                            <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card project-card reveal h-100">
+                        <div class="uni-media">
+                            <a href="project-details.php?id=<?php echo (int) $project['id']; ?>">
+                                <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
+                            </a>
+                            <?php if (!empty($project['category'])): ?>
+                            <span class="uni-badge"><?php echo e($project['category']); ?></span>
+                            <?php endif; ?>
                             <?php if (!empty($project['demo'])): ?>
                             <span class="demo-badge"><?php echo e(t('demo_badge')); ?></span>
                             <?php endif; ?>
                         </div>
-                        <div class="project-body">
-                            <h3><?php echo e(loc_title($project)); ?></h3>
-                            <p class="mb-1"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location'] ?? ''); ?></p>
-                            <p class="text-muted small mb-2"><?php echo e($project['category'] ?? ''); ?></p>
-                            <a class="btn btn-outline-dark btn-sm" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_details')); ?></a>
+                        <div class="uni-body">
+                            <h3 class="uni-title"><?php echo e(loc_title($project)); ?></h3>
+                            <p class="uni-desc"><?php echo e(loc_desc($project)); ?></p>
+                            <p class="uni-meta">
+                                <?php if (!empty($project['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location']); ?></span><?php endif; ?>
+                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['completion_date']))); ?></span><?php endif; ?>
+                            </p>
+                            <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_details')); ?> &rarr;</a>
                         </div>
                     </article>
                 </div>
@@ -103,17 +112,30 @@ require __DIR__ . '/includes/navbar.php';
                 <h2 class="section-title"><?php echo e(t('gallery_title')); ?></h2>
                 <p class="section-subtitle"><?php echo e(t('gallery_subtitle')); ?></p>
             </div>
-            <div class="row g-3">
+            <div class="row g-4">
                 <?php foreach ($gallery as $index => $image): ?>
-                <div class="col-6 col-md-3">
-                    <figure class="gallery-item reveal">
-                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
-                           data-src="<?php echo e($image['image']); ?>"
-                           data-caption="<?php echo e(loc_caption($image)); ?>">
-                            <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
-                        </a>
-                        <figcaption><?php echo e(loc_caption($image)); ?></figcaption>
-                    </figure>
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card gallery-item reveal h-100">
+                        <div class="uni-media">
+                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
+                               data-src="<?php echo e($image['image']); ?>"
+                               data-caption="<?php echo e(loc_caption($image)); ?>">
+                                <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
+                            </a>
+                            <?php if (!empty($image['category'])): ?>
+                            <span class="uni-badge"><?php echo e(gallery_category_label($image['category'])); ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="uni-body">
+                            <h3 class="uni-title"><?php echo e(loc_caption($image)); ?></h3>
+                            <p class="uni-desc"><?php echo e(loc_caption($image)); ?></p>
+                            <p class="uni-meta">
+                                <?php if (!empty($image['category'])): ?><span><?php echo e(gallery_category_label($image['category'])); ?></span><?php endif; ?>
+                                <?php if (!empty($image['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($image['created_at']))); ?></span><?php endif; ?>
+                            </p>
+                            <button type="button" class="uni-btn" data-lightbox-btn="<?php echo (int) $index; ?>"><?php echo e(t('common_view_details')); ?> &rarr;</button>
+                        </div>
+                    </article>
                 </div>
                 <?php endforeach; ?>
             </div>

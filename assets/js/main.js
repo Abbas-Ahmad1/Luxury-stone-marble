@@ -118,6 +118,14 @@
         var nextBtn = document.getElementById('lightbox-next');
         if (prevBtn) { prevBtn.addEventListener('click', function () { showLightbox(currentIndex - 1); }); }
         if (nextBtn) { nextBtn.addEventListener('click', function () { showLightbox(currentIndex + 1); }); }
+        /* "View Details" buttons on gallery cards open the same lightbox. */
+        document.querySelectorAll('[data-lightbox-btn]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var idx = parseInt(btn.getAttribute('data-lightbox-btn'), 10) || 0;
+                var anchor = lightboxItems[idx];
+                if (anchor) { anchor.click(); }
+            });
+        });
 
         /* --- Hero parallax (subtle, desktop only, no reduced motion) --- */
         if (!prefersReducedMotion) {
@@ -291,7 +299,7 @@
         /* --- GSAP ScrollTrigger: staggered card reveals (only where useful) --- */
         if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
             window.gsap.registerPlugin(window.ScrollTrigger);
-            var groups = ['.service-grid .service-card', '.project-card', '.gallery-item'];
+            var groups = ['.uni-card'];
             groups.forEach(function (selector) {
                 var els = document.querySelectorAll(selector);
                 if (!els.length) { return; }
@@ -302,6 +310,19 @@
                 });
             });
         }
+
+        /* --- Navbar dropdowns: close on Escape (Bootstrap also handles
+           outside clicks; this keeps keyboard users covered) --- */
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') { return; }
+            document.querySelectorAll('.site-navbar .dropdown-menu.show').forEach(function (menu) {
+                var toggle = menu.previousElementSibling;
+                if (toggle && window.bootstrap && window.bootstrap.Dropdown) {
+                    var instance = window.bootstrap.Dropdown.getInstance(toggle);
+                    if (instance) { instance.hide(); }
+                }
+            });
+        });
 
         /* --- Active navbar link on scroll (homepage sections) --- */
         var navLinks = document.querySelectorAll('.site-navbar .nav-link[href^="#"], .site-navbar .nav-link[href^="index.php#"]');

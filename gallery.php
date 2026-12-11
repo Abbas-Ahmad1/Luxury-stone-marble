@@ -54,17 +54,31 @@ require __DIR__ . '/includes/navbar.php';
                 <p class="mb-0"><?php echo e(t('gallery_empty')); ?></p>
             </div>
             <?php else: ?>
-            <div class="row g-3">
+            <div class="row g-4">
                 <?php foreach ($images as $index => $image): ?>
-                <div class="col-6 col-md-4 col-lg-3">
-                    <figure class="gallery-item">
-                        <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
-                           data-src="<?php echo e($image['image']); ?>"
-                           data-caption="<?php echo e(loc_caption($image)); ?>">
-                            <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
-                        </a>
-                        <figcaption><?php echo e(loc_caption($image)); ?></figcaption>
-                    </figure>
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card gallery-item reveal h-100">
+                        <div class="uni-media">
+                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
+                               data-src="<?php echo e($image['image']); ?>"
+                               data-caption="<?php echo e(loc_caption($image)); ?>">
+                                <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
+                            </a>
+                            <?php if (!empty($image['category'])): ?>
+                            <span class="uni-badge"><?php echo e(gallery_category_label($image['category'])); ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="uni-body">
+                            <h3 class="uni-title"><?php echo e(loc_caption($image)); ?></h3>
+                            <p class="uni-desc"><?php echo e(loc_caption($image)); ?></p>
+                            <p class="uni-meta">
+                                <?php if (!empty($image['category'])): ?><span><?php echo e(gallery_category_label($image['category'])); ?></span><?php endif; ?>
+                                <span><?php echo e(t('card_status')); ?>: <?php echo e(ucfirst($image['status'] ?? 'published')); ?></span>
+                                <?php if (!empty($image['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($image['created_at']))); ?></span><?php endif; ?>
+                            </p>
+                            <button type="button" class="uni-btn" data-lightbox-btn="<?php echo (int) $index; ?>"><?php echo e(t('common_view_details')); ?> &rarr;</button>
+                        </div>
+                    </article>
                 </div>
                 <?php endforeach; ?>
             </div>

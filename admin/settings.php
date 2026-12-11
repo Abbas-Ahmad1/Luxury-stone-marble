@@ -21,12 +21,14 @@ $fields = [
     'seo_title_ar', 'seo_title_en', 'seo_description_ar', 'seo_description_en',
     'social_facebook', 'social_instagram', 'social_x', 'social_linkedin',
     'stats_services', 'stats_projects', 'stats_experience', 'stats_support',
+    'hero_title_ar', 'hero_title_en', 'hero_description_ar', 'hero_description_en',
 ];
 $values = [];
 foreach ($fields as $f) {
     $values[$f] = admin_get_setting($f, '');
 }
 $values['logo'] = admin_get_setting('logo', '');
+$values['hero_image'] = admin_get_setting('hero_image', '');
 $errors = [];
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -57,14 +59,33 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $errors[$b] = 'Business name must be 2–255 characters.';
             }
         }
+        foreach (['hero_title_ar', 'hero_title_en'] as $h) {
+            if ($values[$h] !== '' && (mb_strlen($values[$h], 'UTF-8') < 2 || mb_strlen($values[$h], 'UTF-8') > 255)) {
+                $errors[$h] = 'Hero title must be 2–255 characters.';
+            }
+        }
+        foreach (['hero_description_ar', 'hero_description_en'] as $h) {
+            if (mb_strlen($values[$h], 'UTF-8') > 500) {
+                $errors[$h] = 'Hero description must be 500 characters or less.';
+            }
+        }
 
         $logoPath = $values['logo'];
+        $heroImagePath = $values['hero_image'];
         if (empty($errors)) {
             $upload = admin_upload_image($_FILES['logo'] ?? [], 'logo', $values['logo'] !== '' ? $values['logo'] : null);
             if ($upload['error'] !== null) {
                 $errors['logo'] = $upload['error'];
             } else {
                 $logoPath = $upload['path'];
+            }
+        }
+        if (empty($errors)) {
+            $heroUpload = admin_upload_image($_FILES['hero_image'] ?? [], 'hero', $values['hero_image'] !== '' ? $values['hero_image'] : null);
+            if ($heroUpload['error'] !== null) {
+                $errors['hero_image'] = $heroUpload['error'];
+            } else {
+                $heroImagePath = $heroUpload['path'];
             }
         }
 
@@ -75,6 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     admin_set_setting($f, $values[$f]);
                 }
                 admin_set_setting('logo', $logoPath ?? '');
+                admin_set_setting('hero_image', $heroImagePath ?? '');
                 $pdo->commit();
             } catch (Throwable $e) {
                 $pdo->rollBack();
@@ -83,6 +105,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             }
             if (empty($errors)) {
                 $values['logo'] = $logoPath ?? '';
+                $values['hero_image'] = $heroImagePath ?? '';
                 admin_flash('success', 'Settings saved.');
                 redirect('settings.php');
             }
@@ -176,6 +199,40 @@ require __DIR__ . '/includes/admin-header.php';
                 <label class="form-label mt-3" for="social_linkedin">LinkedIn URL</label>
                 <input class="form-control <?php echo isset($errors['social_linkedin']) ? 'is-invalid' : ''; ?>" type="url" id="social_linkedin" name="social_linkedin" value="<?php echo e($values['social_linkedin']); ?>" dir="ltr" placeholder="https://linkedin.com/...">
                 <?php if (isset($errors['social_linkedin'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['social_linkedin']); ?></div><?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-card mb-3">
+        <h2 class="h5 mb-3">Hero Section (homepage)</h2>
+        <p class="text-muted">The hero image, title and description come from here. Leave empty to keep the current hero.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="hero_image">Hero image (JPG, PNG or WebP, max 2 MB)</label>
+                <?php if (!empty($values['hero_image'])): ?>
+                    <div class="mb-2"><img src="<?php echo e(admin_img($values['hero_image'])); ?>" alt="Current hero image" style="max-height:90px;border-radius:8px;"></div>
+                    <p class="text-muted small">Leave empty to keep the current hero image.</p>
+                <?php endif; ?>
+                <input class="form-control <?php echo isset($errors['hero_image']) ? 'is-invalid' : ''; ?>" type="file" id="hero_image" name="hero_image" accept=".jpg,.jpeg,.png,.webp">
+                <?php if (isset($errors['hero_image'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['hero_image']); ?></div><?php endif; ?>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="hero_title_en">Hero title (English)</label>
+                <input class="form-control <?php echo isset($errors['hero_title_en']) ? 'is-invalid' : ''; ?>" type="text" id="hero_title_en" name="hero_title_en" value="<?php echo e($values['hero_title_en']); ?>">
+                <?php if (isset($errors['hero_title_en'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['hero_title_en']); ?></div><?php endif; ?>
+                <label class="form-label mt-3" for="hero_title_ar">Hero title (Arabic)</label>
+                <input class="form-control <?php echo isset($errors['hero_title_ar']) ? 'is-invalid' : ''; ?>" type="text" id="hero_title_ar" name="hero_title_ar" value="<?php echo e($values['hero_title_ar']); ?>" dir="rtl">
+                <?php if (isset($errors['hero_title_ar'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['hero_title_ar']); ?></div><?php endif; ?>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="hero_description_en">Hero description (English)</label>
+                <textarea class="form-control <?php echo isset($errors['hero_description_en']) ? 'is-invalid' : ''; ?>" id="hero_description_en" name="hero_description_en" rows="3"><?php echo e($values['hero_description_en']); ?></textarea>
+                <?php if (isset($errors['hero_description_en'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['hero_description_en']); ?></div><?php endif; ?>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="hero_description_ar">Hero description (Arabic)</label>
+                <textarea class="form-control <?php echo isset($errors['hero_description_ar']) ? 'is-invalid' : ''; ?>" id="hero_description_ar" name="hero_description_ar" rows="3" dir="rtl"><?php echo e($values['hero_description_ar']); ?></textarea>
+                <?php if (isset($errors['hero_description_ar'])): ?><div class="invalid-feedback d-block"><?php echo e($errors['hero_description_ar']); ?></div><?php endif; ?>
             </div>
         </div>
     </div>

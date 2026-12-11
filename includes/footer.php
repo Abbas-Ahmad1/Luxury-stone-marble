@@ -3,15 +3,15 @@
 ?>
 <footer class="site-footer">
     <div class="container">
-        <div class="row g-4">
-            <div class="col-md-4">
+        <div class="footer-grid">
+            <div class="footer-col">
                 <p class="footer-brand">
                     <i class="fa-solid fa-gem" aria-hidden="true"></i>
                     <?php echo e(t('site_name')); ?>
                 </p>
                 <p><?php echo e(t('footer_about')); ?></p>
             </div>
-            <div class="col-md-3">
+            <div class="footer-col">
                 <h3><?php echo e(t('footer_links')); ?></h3>
                 <ul class="footer-links">
                     <li><a href="index.php"><?php echo e(t('nav_home')); ?></a></li>
@@ -21,7 +21,7 @@
                     <li><a href="gallery.php"><?php echo e(t('nav_gallery')); ?></a></li>
                 </ul>
             </div>
-            <div class="col-md-3">
+            <div class="footer-col">
                 <h3><?php echo e(t('footer_services')); ?></h3>
                 <ul class="footer-links">
                     <li><a href="service-details.php?id=1"><?php echo e(t('service_tile')); ?></a></li>
@@ -31,7 +31,7 @@
                     <li><a href="service-details.php?id=5"><?php echo e(t('service_repair')); ?></a></li>
                 </ul>
             </div>
-            <div class="col-md-2">
+            <div class="footer-col">
                 <h3><?php echo e(t('footer_contact')); ?></h3>
                 <ul class="footer-links">
                     <li>

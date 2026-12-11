@@ -5,6 +5,14 @@
 **Contact:** +966500109562 (WhatsApp and telephone)
 **Stack:** PHP 8+, MySQL (PDO), Bootstrap 5, Font Awesome, GSAP. No React / Laravel / Node.js.
 
+## Round 2 — dropdown menu, DB-driven hero, unified 4-card containers (Dec 2026)
+
+- **Responsive menu with dropdowns** (`includes/navbar.php`): Services dropdown lists all published services from MySQL (to `service-details.php`), Projects dropdown lists All Projects + categories from MySQL. Bootstrap tap-to-open (never hover-only), `aria-expanded`, closes on Escape / outside click, works in RTL and LTR, no overflow at 320px.
+- **DB-driven hero**: new settings keys `hero_image`, `hero_title_ar/en`, `hero_description_ar/en` seeded in `database.sql` (INSERT IGNORE) and in new migration `database/migrations/002_hero_settings.sql` (INSERT IGNORE — adds only missing keys, never overwrites or deletes). `index.php` reads them via `hero_data()` in `includes/home-data.php`, falling back to the current hero image/headings. Admin can change them in Settings (hero image upload JPG/PNG/WebP 2MB + AR/EN title/description). Hero is fully responsive (clamp text, compact on mobile, marble blocks hidden under 430px).
+- **Unified card design** (from the "Our Gallery" screenshot: white card, gold category badge on the image, bold title, short description, meta line, dark View Details button): homepage Projects 4 + Gallery 4 (still 8 pictures total), `services.php`, `projects.php` (12/page = 3 rows of 4), `gallery.php` (12/page, filter + pagination + lightbox), and a new 4-card highlights container on `about.php` (first 4 real services from the DB). All content comes from the MySQL tables — no fake clients, dates or numbers. Gallery cards show caption, category, status and created date; project cards show location and completion/created date; service cards show icon, status and created date. GSAP stagger on `.uni-card`, respects `prefers-reduced-motion`.
+- **Responsive footer** (`includes/footer.php`): 4 columns in one straight row on desktop (CSS grid), 2×2 on tablet, stacked on mobile — same content (logo+desc, site links, 5 services, WhatsApp/phone/location/social, dynamic year, Privacy/Terms).
+- Languages are 153 keys each (6 new keys, identical in AR/EN). No new pages, so `sitemap.xml` is unchanged.
+
 ## Homepage simplification (Dec 2026)
 
 The homepage (`index.php`) now contains **only** the hero section plus

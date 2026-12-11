@@ -117,6 +117,19 @@ function loc_caption(array $row): string
     return ($lang === 'ar') ? ($row['caption_ar'] ?? '') : ($row['caption_en'] ?? '');
 }
 
+/** Hero section data from the settings table (DB-driven, Dec 2026).
+ * Falls back to the current hero image and language headings when a
+ * setting is empty or the database is unavailable. Never invents text. */
+function hero_data(): array
+{
+    global $lang;
+    return [
+        'image' => site_setting('hero_image', IMG_HERO),
+        'title' => site_setting($lang === 'ar' ? 'hero_title_ar' : 'hero_title_en', t('hero_title')),
+        'description' => site_setting($lang === 'ar' ? 'hero_description_ar' : 'hero_description_en', t('hero_description')),
+    ];
+}
+
 /** Icon per service id (used for DB rows, which store no icon). */
 function service_icon(int $id): string
 {

@@ -41,6 +41,36 @@ require __DIR__ . '/includes/navbar.php';
         </div>
     </section>
 
+    <!-- Highlights — 4 real services from the database (no invented content) -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head text-center">
+                <h2 class="section-title"><?php echo e(t('about_highlights_title')); ?></h2>
+                <p class="section-subtitle"><?php echo e(t('about_highlights_subtitle')); ?></p>
+            </div>
+            <div class="row g-4">
+                <?php foreach (array_slice($services, 0, 4) as $service): ?>
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card service-card reveal h-100">
+                        <div class="uni-media">
+                            <a href="service-details.php?id=<?php echo (int) $service['id']; ?>">
+                                <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
+                            </a>
+                            <span class="uni-badge"><?php echo e(t('service_badge')); ?></span>
+                        </div>
+                        <div class="uni-body">
+                            <h3 class="uni-title h5"><i class="<?php echo e($service['icon'] ?? service_icon((int) $service['id'])); ?>" aria-hidden="true"></i> <?php echo e(loc_title($service)); ?></h3>
+                            <p class="uni-desc"><?php echo e(loc_desc($service)); ?></p>
+                            <p class="uni-meta"><span><?php echo e(t('card_status')); ?>: <?php echo e(ucfirst($service['status'] ?? 'published')); ?></span></p>
+                            <a class="uni-btn" href="service-details.php?id=<?php echo (int) $service['id']; ?>"><?php echo e(t('services_view_details')); ?> &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
     <section class="section section-beige">
         <div class="container">
             <div class="row g-5">

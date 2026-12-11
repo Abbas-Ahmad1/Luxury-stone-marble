@@ -28,20 +28,26 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach ($services as $service): ?>
-                <div class="col-md-6 col-lg-4">
-                    <article class="service-card reveal h-100">
-                        <div class="service-image">
-                            <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
-                            <span class="service-icon"><i class="<?php echo e($service['icon'] ?? service_icon((int) $service['id'])); ?>" aria-hidden="true"></i></span>
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card service-card reveal h-100">
+                        <div class="uni-media">
+                            <a href="service-details.php?id=<?php echo (int) $service['id']; ?>">
+                                <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
+                            </a>
+                            <span class="uni-badge"><?php echo e(t('service_badge')); ?></span>
                             <?php if (!empty($service['demo'])): ?>
                             <span class="demo-badge"><?php echo e(t('demo_badge')); ?></span>
                             <?php endif; ?>
                         </div>
-                        <div class="service-body">
-                            <h2 class="h5"><?php echo e(loc_title($service)); ?></h2>
-                            <p><?php echo e(loc_desc($service)); ?></p>
-                            <a class="btn btn-gold btn-sm" href="service-details.php?id=<?php echo (int) $service['id']; ?>">
-                                <?php echo e(t('services_view_details')); ?>
+                        <div class="uni-body">
+                            <h2 class="uni-title h5"><i class="<?php echo e($service['icon'] ?? service_icon((int) $service['id'])); ?>" aria-hidden="true"></i> <?php echo e(loc_title($service)); ?></h2>
+                            <p class="uni-desc"><?php echo e(loc_desc($service)); ?></p>
+                            <p class="uni-meta">
+                                <span><?php echo e(t('card_status')); ?>: <?php echo e(ucfirst($service['status'] ?? 'published')); ?></span>
+                                <?php if (!empty($service['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($service['created_at']))); ?></span><?php endif; ?>
+                            </p>
+                            <a class="uni-btn" href="service-details.php?id=<?php echo (int) $service['id']; ?>">
+                                <?php echo e(t('services_view_details')); ?> &rarr;
                             </a>
                         </div>
                     </article>

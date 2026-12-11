@@ -178,4 +178,10 @@ return [
     'setup_copy_password' => 'Copy password',
     'setup_generated_note' => 'Save this password now — it is shown only once.',
     'setup_delete_reminder' => 'Delete admin/setup.php from the server now.',
+    'nav_all_services' => 'All Services',
+    'nav_all_projects' => 'All Projects',
+    'service_badge' => 'Service',
+    'card_status' => 'Status',
+    'about_highlights_title' => 'What We Do',
+    'about_highlights_subtitle' => 'Our main services — stone and marble work, from installation to restoration.',
 ];

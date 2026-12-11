@@ -19,7 +19,7 @@ define('ADMIN_UPLOAD_MAX_BYTES', 2 * 1024 * 1024); // 2 MB
 /** @return array{path: string|null, error: string|null} */
 function admin_upload_image(array $file, string $subdir, ?string $oldPath = null): array
 {
-    $allowedSubdirs = ['services', 'projects', 'gallery', 'logo', 'testimonials'];
+    $allowedSubdirs = ['services', 'projects', 'gallery', 'logo', 'testimonials', 'hero'];
     if (!in_array($subdir, $allowedSubdirs, true)) {
         return ['path' => null, 'error' => 'Invalid upload folder.'];
     }

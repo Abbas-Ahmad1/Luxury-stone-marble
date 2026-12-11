@@ -178,4 +178,10 @@ return [
     'setup_copy_password' => 'نسخ كلمة المرور',
     'setup_generated_note' => 'احفظ كلمة المرور الآن — تظهر مرة واحدة فقط.',
     'setup_delete_reminder' => 'احذف ملف admin/setup.php من الخادم الآن.',
+    'nav_all_services' => 'جميع الخدمات',
+    'nav_all_projects' => 'جميع الأعمال',
+    'service_badge' => 'خدمة',
+    'card_status' => 'الحالة',
+    'about_highlights_title' => 'ماذا نقدم',
+    'about_highlights_subtitle' => 'خدماتنا الرئيسية — أعمال الحجر والرخام، من التركيب إلى الترميم.',
 ];

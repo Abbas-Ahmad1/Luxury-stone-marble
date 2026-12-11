@@ -1,7 +1,7 @@
 <?php
 /**
  * All projects page (Stage 3, full).
- * Category filter (?category=) + pagination (9 per page).
+ * Category filter (?category=) + pagination (12 per page, 3 rows of 4).
  * Cards link to project-details.php. Demo fallback when DB is empty.
  */
 
@@ -18,7 +18,7 @@ if ($category !== 'all' && !in_array($category, $categories, true)) {
     $category = 'all';
 }
 $page = max(1, (int) ($_GET['page'] ?? 1));
-$result = get_projects_page($category, $page, 9);
+$result = get_projects_page($category, $page, 12);
 $projects = $result['items'];
 $pages = $result['pages'];
 $page = $result['page'];
@@ -53,21 +53,27 @@ require __DIR__ . '/includes/navbar.php';
             <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($projects as $project): ?>
-                <div class="col-md-6 col-lg-4">
-                    <article class="project-card h-100">
-                        <div class="project-image">
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="uni-card project-card reveal h-100">
+                        <div class="uni-media">
                             <a href="project-details.php?id=<?php echo (int) $project['id']; ?>">
                                 <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
                             </a>
+                            <?php if (!empty($project['category'])): ?>
+                            <span class="uni-badge"><?php echo e($project['category']); ?></span>
+                            <?php endif; ?>
                             <?php if (!empty($project['demo'])): ?>
                             <span class="demo-badge"><?php echo e(t('demo_badge')); ?></span>
                             <?php endif; ?>
                         </div>
-                        <div class="project-body">
-                            <h3><a href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(loc_title($project)); ?></a></h3>
-                            <p class="mb-1"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location'] ?? ''); ?></p>
-                            <p class="text-muted small mb-2"><?php echo e($project['category'] ?? ''); ?></p>
-                            <a class="btn btn-outline-dark btn-sm" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_project')); ?></a>
+                        <div class="uni-body">
+                            <h3 class="uni-title"><a href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(loc_title($project)); ?></a></h3>
+                            <p class="uni-desc"><?php echo e(loc_desc($project)); ?></p>
+                            <p class="uni-meta">
+                                <?php if (!empty($project['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location']); ?></span><?php endif; ?>
+                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['completion_date']))); ?></span><?php elseif (!empty($project['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['created_at']))); ?></span><?php endif; ?>
+                            </p>
+                            <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_project')); ?> &rarr;</a>
                         </div>
                     </article>
                 </div>

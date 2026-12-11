@@ -185,6 +185,15 @@ INSERT INTO settings (setting_key, setting_value) VALUES
     ('stats_support', '0')
 ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
 
+-- Hero section (DB-driven, Dec 2026). INSERT IGNORE so re-importing
+-- database.sql never overwrites an admin's hero image/text.
+INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
+    ('hero_image', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80'),
+    ('hero_title_ar', 'جمال الحجر.. وفخامة الرخام'),
+    ('hero_title_en', 'The Beauty of Stone. The Luxury of Marble.'),
+    ('hero_description_ar', 'نقدم خدمات توريد وتركيب وترميم الحجر والرخام بأعلى معايير الجودة والاحترافية.'),
+    ('hero_description_en', 'We provide professional stone and marble supply, installation, and restoration services with exceptional quality.');
+
 -- ----------------------------------------------------------------------------
 -- Stage 2 — DEMO seed data (clearly marked, editable from the admin panel).
 -- These 5 services, 4 projects and 4 gallery images exist only so the
