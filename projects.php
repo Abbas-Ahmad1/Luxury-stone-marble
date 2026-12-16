@@ -53,11 +53,11 @@ require __DIR__ . '/includes/navbar.php';
             <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($projects as $project): ?>
-                <div class="col-6 col-md-6 col-lg-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <article class="uni-card project-card reveal h-100">
                         <div class="uni-media">
                             <a href="project-details.php?id=<?php echo (int) $project['id']; ?>">
-                                <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($project['image'] ?? '')); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-project-1.svg';">
                             </a>
                             <?php if (!empty($project['category'])): ?>
                             <span class="uni-badge"><?php echo e($project['category']); ?></span>
@@ -68,10 +68,10 @@ require __DIR__ . '/includes/navbar.php';
                         </div>
                         <div class="uni-body">
                             <h3 class="uni-title"><a href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(loc_title($project)); ?></a></h3>
-                            <p class="uni-desc"><?php echo e(loc_desc($project)); ?></p>
+                            <p class="uni-desc"><?php echo e(excerpt_words(loc_desc($project), 80)); ?></p>
                             <p class="uni-meta">
                                 <?php if (!empty($project['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location']); ?></span><?php endif; ?>
-                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['completion_date']))); ?></span><?php elseif (!empty($project['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['created_at']))); ?></span><?php endif; ?>
+                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date_label($project['completion_date'] ?? '')); ?></span><?php elseif (!empty($project['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date_label($project['created_at'] ?? '')); ?></span><?php endif; ?>
                             </p>
                             <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_project')); ?> &rarr;</a>
                         </div>

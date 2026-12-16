@@ -176,6 +176,66 @@ function url_with_lang(string $newLang): string
         parse_str($parts['query'], $query);
     }
     $query['lang'] = $newLang;
-    $path = $parts['path'] ?? '/';
+    // Use the real script path, not REQUEST_URI: on a 404 URL such as
+    // /marble/index.php89 the script is /marble/404.php, so switching
+    // language lands on the working 404 page instead of the bad URL.
+    $path = $_SERVER['SCRIPT_NAME'] ?? ($parts['path'] ?? '/');
     return $path . '?' . http_build_query($query);
+}
+
+/**
+ * First $limit words of a text (client rule: project cards show at
+ * least 80 words when the database description has them, otherwise
+ * the complete description). Adds an ellipsis only when truncated.
+ * Works for Arabic and English (splits on Unicode whitespace).
+ * Caller must still escape with e() when printing.
+ */
+function excerpt_words(?string $text, int $limit = 80): string
+{
+    $text = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $text)) ?? '');
+    if ($text === '' || $limit < 1) {
+        return $text;
+    }
+    $words = preg_split('/\s+/u', $text) ?: [];
+    if (count($words) <= $limit) {
+        return $text;
+    }
+    return implode(' ', array_slice($words, 0, $limit)) . ' …';
+}
+
+/**
+ * Resolve a database image path to a working local URL.
+ * - Empty path, or a local file that does not exist on disk
+ *   (e.g. a deleted uploads/projects/... file), returns the
+ *   professional local fallback placeholder instead of a broken img.
+ * - External http(s) URLs stored by the admin are returned unchanged.
+ * Paths are relative to the site root (uploads/..., assets/...);
+ * header.php sets a <base> tag so they also work on 404 URLs.
+ */
+function image_url(?string $path, string $fallback = 'assets/img/placeholder-project-1.svg'): string
+{
+    $path = trim((string) $path);
+    if ($path === '') {
+        return $fallback;
+    }
+    if (preg_match('#^(https?:)?//#i', $path) || str_starts_with($path, 'data:')) {
+        return $path;
+    }
+    $clean = ltrim(str_replace('\\', '/', $path), '/');
+    if (str_starts_with($clean, './')) {
+        $clean = substr($clean, 2);
+    }
+    $root = dirname(__DIR__);
+    return is_file($root . '/' . $clean) ? $clean : $fallback;
+}
+
+/** Safe "M Y" date label; empty string for missing/invalid dates. */
+function date_label(?string $date): string
+{
+    $date = trim((string) $date);
+    if ($date === '') {
+        return '';
+    }
+    $ts = strtotime($date);
+    return $ts === false ? '' : date('M Y', $ts);
 }

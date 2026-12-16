@@ -188,11 +188,22 @@ ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
 -- Hero section (DB-driven, Dec 2026). INSERT IGNORE so re-importing
 -- database.sql never overwrites an admin's hero image/text.
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
-    ('hero_image', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80'),
+    ('hero_image', 'assets/img/placeholder-hero.svg'),
     ('hero_title_ar', 'جمال الحجر.. وفخامة الرخام'),
     ('hero_title_en', 'The Beauty of Stone. The Luxury of Marble.'),
     ('hero_description_ar', 'نقدم خدمات توريد وتركيب وترميم الحجر والرخام بأعلى معايير الجودة والاحترافية.'),
     ('hero_description_en', 'We provide professional stone and marble supply, installation, and restoration services with exceptional quality.');
+
+
+-- About page (DB-driven, client update Dec 2026). INSERT IGNORE so
+-- re-importing never overwrites admin-edited About content. Seeded only
+-- with the existing generic language-file text — no invented history.
+INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
+    ('about_image', 'assets/img/placeholder-about.svg'),
+    ('about_title_ar', 'من نحن'),
+    ('about_title_en', 'About Us'),
+    ('about_text_ar', 'نحن متخصصون في توريد وتركيب وترميم الحجر والرخام، ونلتزم بأعلى معايير الجودة والحرفية في كل مشروع.'),
+    ('about_text_en', 'We specialise in the supply, installation and restoration of stone and marble, committed to the highest standards of quality and craftsmanship in every project.');
 
 -- ----------------------------------------------------------------------------
 -- Stage 2 — DEMO seed data (clearly marked, editable from the admin panel).
@@ -201,14 +212,14 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 -- of this business. The owner replaces them with real content.
 -- Each INSERT is guarded by NOT EXISTS so re-importing database.sql
 -- does not duplicate the demo rows.
--- Image URLs are stock photos (Unsplash, verified HTTP 200).
+-- Demo images are local placeholder SVGs in assets/img/ (no external hotlinks).
 -- ----------------------------------------------------------------------------
 
 INSERT INTO services (title_ar, title_en, description_ar, description_en, image, status, sort_order)
 SELECT 'تركيب البلاط', 'Tile Installation',
     'تركيب دقيق للبلاط للأرضيات والجدران بتشطيب نظيف ومتين.',
     'Precise tile installation for floors and walls with a clean, durable finish.',
-    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-service-tile.svg',
     'published', 1
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE title_en = 'Tile Installation');
 
@@ -216,7 +227,7 @@ INSERT INTO services (title_ar, title_en, description_ar, description_en, image,
 SELECT 'تركيب الرخام', 'Marble Installation',
     'تركيب الرخام للمداخل والأرضيات وأسطح العمل بتشطيب فاخر.',
     'Marble installation for entrances, floors and countertops with a premium finish.',
-    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-service-marble.svg',
     'published', 2
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE title_en = 'Marble Installation');
 
@@ -224,7 +235,7 @@ INSERT INTO services (title_ar, title_en, description_ar, description_en, image,
 SELECT 'أعمال الحجر', 'Stone Work',
     'أعمال حجر للواجهات والجدران الداخلية والخارجية بجودة عالية.',
     'Stone work for facades and interior and exterior walls, built to a high standard.',
-    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-service-stone.svg',
     'published', 3
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE title_en = 'Stone Work');
 
@@ -232,7 +243,7 @@ INSERT INTO services (title_ar, title_en, description_ar, description_en, image,
 SELECT 'تلميع الرخام', 'Marble Polishing',
     'تلميع الرخام لاستعادة اللمعان والجمال الطبيعي.',
     'Marble polishing to restore natural shine and beauty.',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-service-polishing.svg',
     'published', 4
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE title_en = 'Marble Polishing');
 
@@ -240,7 +251,7 @@ INSERT INTO services (title_ar, title_en, description_ar, description_en, image,
 SELECT 'إصلاح الأضرار', 'Damage Repair',
     'إصلاح الشقوق والكسور والأضرار في الحجر والرخام.',
     'Repair of cracks, chips and damage in stone and marble.',
-    'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-service-repair.svg',
     'published', 5
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE title_en = 'Damage Repair');
 
@@ -249,7 +260,7 @@ SELECT 'واجهة فيلا حجرية فاخرة (تجريبي)', 'Luxury Stone
     'مشروع تجريبي — واجهة حجرية لفيلا فاخرة.',
     'Demo project — stone facade for a luxury villa.',
     'Riyadh', 'Villa',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-project-1.svg',
     'published', 1
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title_en = 'Luxury Stone Villa Facade (Demo)');
 
@@ -258,7 +269,7 @@ SELECT 'أرضيات رخام سكنية (تجريبي)', 'Marble Floor Residenc
     'مشروع تجريبي — أرضيات رخام لمسكن.',
     'Demo project — marble flooring for a residence.',
     'Jeddah', 'Residential',
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-project-2.svg',
     'published', 2
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title_en = 'Marble Floor Residence (Demo)');
 
@@ -267,7 +278,7 @@ SELECT 'تكسية حجرية لفيلا (تجريبي)', 'Stone Cladding Villa 
     'مشروع تجريبي — تكسية حجرية لواجهة فيلا.',
     'Demo project — stone cladding for a villa facade.',
     'Riyadh', 'Villa',
-    'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-project-3.svg',
     'published', 3
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title_en = 'Stone Cladding Villa (Demo)');
 
@@ -276,27 +287,27 @@ SELECT 'رخام بهو فندقي (تجريبي)', 'Hotel Lobby Marble (Demo)',
     'مشروع تجريبي — رخام لبهو تجاري.',
     'Demo project — marble for a commercial lobby.',
     'Dammam', 'Commercial',
-    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
+    'assets/img/placeholder-project-4.svg',
     'published', 4
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title_en = 'Hotel Lobby Marble (Demo)');
 
 INSERT INTO gallery (image, caption_ar, caption_en, category, sort_order, status)
-SELECT 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80',
+SELECT 'assets/img/placeholder-gallery-facade.svg',
     'واجهة مبنى حجرية فاخرة', 'Luxury stone building facade', 'facade', 1, 'published'
 WHERE NOT EXISTS (SELECT 1 FROM gallery WHERE caption_en = 'Luxury stone building facade');
 
 INSERT INTO gallery (image, caption_ar, caption_en, category, sort_order, status)
-SELECT 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+SELECT 'assets/img/placeholder-gallery-flooring.svg',
     'أرضيات رخام', 'Marble flooring', 'flooring', 2, 'published'
 WHERE NOT EXISTS (SELECT 1 FROM gallery WHERE caption_en = 'Marble flooring');
 
 INSERT INTO gallery (image, caption_ar, caption_en, category, sort_order, status)
-SELECT 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=80',
+SELECT 'assets/img/placeholder-gallery-staircase.svg',
     'درج رخام', 'Marble staircase', 'staircase', 3, 'published'
 WHERE NOT EXISTS (SELECT 1 FROM gallery WHERE caption_en = 'Marble staircase');
 
 INSERT INTO gallery (image, caption_ar, caption_en, category, sort_order, status)
-SELECT 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+SELECT 'assets/img/placeholder-gallery-installation.svg',
     'تركيب حجر احترافي', 'Professional stone installation', 'installation', 4, 'published'
 WHERE NOT EXISTS (SELECT 1 FROM gallery WHERE caption_en = 'Professional stone installation');
 

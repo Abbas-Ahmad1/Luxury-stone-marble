@@ -12,7 +12,10 @@ require __DIR__ . '/includes/language.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/includes/home-data.php';
 
-$id = (int) ($_GET['id'] ?? 0);
+// Strict ID validation: only a positive whole number is accepted
+// (?id=abc, ?id=1abc, ?id=-5, ?id[]=1 all become the custom 404).
+$rawId = $_GET['id'] ?? '';
+$id = (is_string($rawId) && ctype_digit($rawId)) ? (int) $rawId : 0;
 $service = ($id > 0) ? find_service($id) : null;
 $home = get_home_data();
 $related = array_slice($home['projects'], 0, 3);
@@ -61,7 +64,7 @@ require __DIR__ . '/includes/navbar.php';
             <?php else: ?>
                 <div class="row g-5">
                     <div class="col-lg-6">
-                        <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" class="img-fluid rounded w-100 detail-image">
+                        <img src="<?php echo e(image_url($service['image'] ?? '', 'assets/img/placeholder-service-marble.svg')); ?>" alt="<?php echo e(loc_title($service)); ?>" class="img-fluid rounded w-100 detail-image" onerror="this.onerror=null;this.src='assets/img/placeholder-service-marble.svg';">
                         <?php if (!empty($service['demo'])): ?>
                         <p class="text-muted small mt-2 mb-0"><?php echo e(t('services_demo_note')); ?></p>
                         <?php endif; ?>
@@ -92,18 +95,23 @@ require __DIR__ . '/includes/navbar.php';
                 <h2 class="section-title mt-5"><?php echo e(t('service_related')); ?></h2>
                 <div class="row g-4">
                     <?php foreach ($related as $project): ?>
-                    <div class="col-md-4">
-                        <article class="project-card h-100">
-                            <div class="project-image">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="uni-card project-card h-100">
+                            <div class="uni-media">
                                 <a href="project-details.php?id=<?php echo (int) $project['id']; ?>">
-                                    <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
+                                    <img src="<?php echo e(image_url($project['image'] ?? '')); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-project-1.svg';">
                                 </a>
+                                <?php if (!empty($project['category'])): ?>
+                                <span class="uni-badge"><?php echo e($project['category']); ?></span>
+                                <?php endif; ?>
                             </div>
-                            <div class="project-body">
-                                <h3><a href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(loc_title($project)); ?></a></h3>
-                                <p class="mb-1"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location'] ?? ''); ?></p>
-                                <p class="text-muted small mb-2"><?php echo e($project['category'] ?? ''); ?></p>
-                                <a class="btn btn-outline-dark btn-sm" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_project')); ?></a>
+                            <div class="uni-body">
+                                <h3 class="uni-title"><a href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(loc_title($project)); ?></a></h3>
+                                <p class="uni-desc"><?php echo e(excerpt_words(loc_desc($project), 80)); ?></p>
+                                <p class="uni-meta">
+                                    <?php if (!empty($project['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location']); ?></span><?php endif; ?>
+                                </p>
+                                <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_detail')); ?> &rarr;</a>
                             </div>
                         </article>
                     </div>

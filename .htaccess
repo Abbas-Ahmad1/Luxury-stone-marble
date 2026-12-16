@@ -1,17 +1,32 @@
-# Luxury Stone & Marble — root .htaccess (XAMPP / Apache)
+# Luxury Stone & Marble — root .htaccess (XAMPP / Hostinger Apache)
 # Direct web access to config/ and includes/ is blocked by the
-# .htaccess files inside those folders. PHP includes still work
-# because they read files from disk, not over HTTP.
+# .htaccess files inside those folders.
 
 Options -Indexes
 
-# Custom 404 page — shows 404.php with a real HTTP 404 status.
-ErrorDocument 404 /stone-marble/404.php
+# ------------------------------------------------------------------
+# Custom 404 page — real HTTP 404 status, never a redirect home.
+#
+# IMPORTANT: ErrorDocument paths start from the SERVER root, not
+# from this folder. Pick the ONE line that matches where the site
+# is installed and comment out the others:
+#
+#   XAMPP, site at http://localhost/marble/   (current local test)
+#       ErrorDocument 404 /marble/404.php          <-- ACTIVE below
+#   XAMPP, site at http://localhost/stone-marble/
+#       ErrorDocument 404 /stone-marble/404.php
+#   Hostinger / live domain root (public_html)
+#       ErrorDocument 404 /404.php
+#
+# Before uploading to Hostinger, change the active line to /404.php.
+# ------------------------------------------------------------------
+ErrorDocument 404 /marble/404.php
+# ErrorDocument 404 /stone-marble/404.php
+# ErrorDocument 404 /404.php
 
 # Never serve the database dump or environment files over HTTP.
 <FilesMatch "\.(sql|env|log)$">
     Require all denied
 </FilesMatch>
 
-# Sensible default: hide server signature details where allowed.
 ServerSignature Off

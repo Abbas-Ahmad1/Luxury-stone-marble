@@ -28,11 +28,11 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach ($services as $service): ?>
-                <div class="col-6 col-md-6 col-lg-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <article class="uni-card service-card reveal h-100">
                         <div class="uni-media">
                             <a href="service-details.php?id=<?php echo (int) $service['id']; ?>">
-                                <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($service['image'] ?? '', 'assets/img/placeholder-service-marble.svg')); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-service-marble.svg';">
                             </a>
                             <span class="uni-badge"><?php echo e(t('service_badge')); ?></span>
                             <?php if (!empty($service['demo'])): ?>
@@ -44,7 +44,7 @@ require __DIR__ . '/includes/navbar.php';
                             <p class="uni-desc"><?php echo e(loc_desc($service)); ?></p>
                             <p class="uni-meta">
                                 <span><?php echo e(t('card_status')); ?>: <?php echo e(ucfirst($service['status'] ?? 'published')); ?></span>
-                                <?php if (!empty($service['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($service['created_at']))); ?></span><?php endif; ?>
+                                <?php if (!empty($service['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date_label($service['created_at'] ?? '')); ?></span><?php endif; ?>
                             </p>
                             <a class="uni-btn" href="service-details.php?id=<?php echo (int) $service['id']; ?>">
                                 <?php echo e(t('services_view_details')); ?> &rarr;

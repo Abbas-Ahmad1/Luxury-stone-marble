@@ -5,6 +5,17 @@
 **Contact:** +966500109562 (WhatsApp and telephone)
 **Stack:** PHP 8+, MySQL (PDO), Bootstrap 5, Font Awesome, GSAP. No React / Laravel / Node.js.
 
+## Client update — Hostinger-ready, admin Hero/About, cards, local assets (Dec 2026)
+
+- **Hostinger:** see `HOSTINGER-DEPLOY.md` (upload zip to `public_html`, create MySQL DB/user in hPanel, import `database.sql`, edit `config/database.php`, run `admin/setup.php` once then DELETE it, enable SSL, update sitemap domain). Not deployed — needs client account/domain/credentials. No default admin password.
+- **Admin Hero Section** (`admin/hero.php`) and **Admin About Page** (`admin/about.php`): dedicated forms (image upload + AR/EN title/text, login + CSRF + secure upload), linked in the admin sidebar. About uses new `about_*` settings (seeded in `database.sql`, migration `003_about_settings.sql` for existing DBs); `about.php` reads DB values with language-file fallback. Settings page still works.
+- **Secure admin link:** public "Admin Login" link removed from the navbar; admin signs in directly at `/admin/`. Admin panel keeps Dashboard/View Website/Logout links.
+- **JavaScript validation:** quote form inline AR/EN errors (name, phone pattern 9–15 digits, city, service, details) + admin required/maxlength/url/file checks. Progressive enhancement; server validation + CSRF unchanged.
+- **Homepage cards:** Services (4) section added; Services/Projects/Gallery cards = image top, description below, "View Detail" button (service/project detail pages, gallery page). Responsive 4/2/1, RTL/LTR.
+- **Local assets (faster, no CDN):** Bootstrap 5.3.3, Font Awesome 6.5.2 (+webfonts) and GSAP 3.12.5/ScrollTrigger are local in `assets/vendor/`; Google Fonts removed (local system stack, Cairo/Playfair/Poppins as fallbacks). Unsplash hotlinks replaced with local placeholder SVGs in `assets/img/` — replace with real photos in admin.
+- **404:** `404.php` + `.htaccess` `ErrorDocument 404 /404.php` (domain-root install; subfolder note in the file). Invalid service/project IDs return HTTP 404.
+- Static verification only — not live-tested (no PHP/MySQL in the build workspace). Test on XAMPP/Hostinger before going live.
+
 ## Round 2 — dropdown menu, DB-driven hero, unified 4-card containers (Dec 2026)
 
 - **Responsive menu with dropdowns** (`includes/navbar.php`): Services dropdown lists all published services from MySQL (to `service-details.php`), Projects dropdown lists All Projects + categories from MySQL. Bootstrap tap-to-open (never hover-only), `aria-expanded`, closes on Escape / outside click, works in RTL and LTR, no overflow at 320px.
@@ -433,3 +444,16 @@ listed above — Muse deliberately did not invent any of it.
 - `header.php` uses relative `assets/...` paths. Pages inside
   subfolders (for example `/admin/`) will need adjusted asset paths
   when those pages are built.
+
+
+## Local XAMPP test (folder `marble`) + custom 404
+
+1. Put the site in `htdocs/marble` so it opens at `http://localhost/marble/`.
+2. The shipped `.htaccess` already has `ErrorDocument 404 /marble/404.php`
+   active, so wrong URLs like `http://localhost/marble/index.php89` show the
+   custom black/gold 404 page with a real HTTP 404 status.
+3. If your folder has another name, edit that one line in `.htaccess`
+   (e.g. `/stone-marble/404.php`). On Hostinger domain root it must be
+   `ErrorDocument 404 /404.php` — see `HOSTINGER-DEPLOY.md`.
+4. Apache `mod_rewrite`/`.htaccess` overrides must be allowed in XAMPP
+   (`AllowOverride All` for htdocs, which is the XAMPP default).

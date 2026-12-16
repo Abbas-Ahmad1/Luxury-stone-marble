@@ -68,8 +68,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Admin Login — <?php echo e(admin_get_setting('business_name_en', 'Stone & Marble Specialist')); ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <link rel="icon" href="../assets/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link href="assets/css/admin.css" rel="stylesheet">

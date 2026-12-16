@@ -2,13 +2,11 @@
 /**
  * Luxury Stone & Marble Contractor — Homepage (simplified, Dec 2026).
  *
- * The homepage contains ONLY:
- * 1 Navbar — 2 Hero — 3 Projects (4 pictures) — 4 Gallery (EXACTLY 4
- * pictures) — 5 Footer (+ floating WhatsApp/phone buttons, quote modal).
- * Total homepage pictures: 8 (4 project thumbnails + 4 gallery images),
- * plus the hero background image which is part of the hero section.
+ * Homepage (client update): Navbar — Hero — Services cards (4) —
+ * Projects cards (4) — Gallery cards (4) — Footer. Each card: image on
+ * top, description below, "View Detail" button.
  *
- * Removed from the homepage: statistics, services, about, testimonials
+ * Removed from the homepage: statistics, about, testimonials
  * slider and the inline quotation section. Those live on their own
  * separate pages now: about.php, services.php, projects.php, gallery.php.
  * Testimonials are still managed in the admin panel, but no testimonial
@@ -28,6 +26,7 @@ require __DIR__ . '/includes/home-data.php';
 $home = get_home_data();
 $projects = $home['projects'];
 $gallery = array_slice($home['gallery'], 0, 4); // homepage: exactly 4
+$services = array_slice($home['services'], 0, 4); // homepage services cards: 4
 $hero = hero_data(); // DB-driven hero image + title + description
 
 require __DIR__ . '/includes/header.php';
@@ -36,7 +35,7 @@ require __DIR__ . '/includes/navbar.php';
 
 <main>
     <!-- 2. HERO -->
-    <section class="hero" id="home" style="background-image: linear-gradient(rgba(32,32,32,0.72), rgba(32,32,32,0.55)), url('<?php echo e($hero['image']); ?>');">
+    <section class="hero" id="home" style="background-image: linear-gradient(rgba(32,32,32,0.72), rgba(32,32,32,0.55)), url('<?php echo e(image_url($hero['image'] ?? '', 'assets/img/placeholder-hero.svg')); ?>');">
         <div class="hero-marble" aria-hidden="true">
             <span class="marble-block marble-block-1"></span>
             <span class="marble-block marble-block-2"></span>
@@ -61,8 +60,46 @@ require __DIR__ . '/includes/navbar.php';
         </div>
     </section>
 
-    <!-- 3. PROJECTS — 4 pictures, full list on projects.php -->
-    <section class="section" id="projects">
+    <!-- 3. SERVICES — 4 cards: image top, description, View Detail -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-head text-center">
+                <h2 class="section-title"><?php echo e(t('services_title')); ?></h2>
+                <p class="section-subtitle"><?php echo e(t('services_subtitle')); ?></p>
+            </div>
+            <div class="row g-4">
+                <?php foreach ($services as $service): ?>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <article class="uni-card service-card reveal h-100">
+                        <div class="uni-media">
+                            <a href="service-details.php?id=<?php echo (int) $service['id']; ?>">
+                                <img src="<?php echo e(image_url($service['image'] ?? '', 'assets/img/placeholder-service-marble.svg')); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-service-marble.svg';">
+                            </a>
+                            <span class="uni-badge"><?php echo e(t('service_badge')); ?></span>
+                            <?php if (!empty($service['demo'])): ?>
+                            <span class="demo-badge"><?php echo e(t('demo_badge')); ?></span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="uni-body">
+                            <h3 class="uni-title"><?php echo e(loc_title($service)); ?></h3>
+                            <p class="uni-desc"><?php echo e(loc_desc($service)); ?></p>
+                            <a class="uni-btn" href="service-details.php?id=<?php echo (int) $service['id']; ?>"><?php echo e(t('common_view_detail')); ?> &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($home['services_demo']): ?>
+            <p class="text-center text-muted small mt-3 mb-0"><?php echo e(t('services_demo_note')); ?></p>
+            <?php endif; ?>
+            <div class="text-center mt-4">
+                <a class="btn btn-gold" href="services.php"><?php echo e(t('common_view_all')); ?></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROJECTS — 4 pictures, full list on projects.php -->
+    <section class="section section-beige" id="projects">
         <div class="container">
             <div class="section-head text-center">
                 <h2 class="section-title"><?php echo e(t('projects_title')); ?></h2>
@@ -70,11 +107,11 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach (array_slice($projects, 0, 4) as $project): ?>
-                <div class="col-6 col-md-6 col-lg-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <article class="uni-card project-card reveal h-100">
                         <div class="uni-media">
                             <a href="project-details.php?id=<?php echo (int) $project['id']; ?>">
-                                <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($project['image'] ?? '')); ?>" alt="<?php echo e(loc_title($project)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-project-1.svg';">
                             </a>
                             <?php if (!empty($project['category'])): ?>
                             <span class="uni-badge"><?php echo e($project['category']); ?></span>
@@ -85,12 +122,12 @@ require __DIR__ . '/includes/navbar.php';
                         </div>
                         <div class="uni-body">
                             <h3 class="uni-title"><?php echo e(loc_title($project)); ?></h3>
-                            <p class="uni-desc"><?php echo e(loc_desc($project)); ?></p>
+                            <p class="uni-desc"><?php echo e(excerpt_words(loc_desc($project), 80)); ?></p>
                             <p class="uni-meta">
                                 <?php if (!empty($project['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($project['location']); ?></span><?php endif; ?>
-                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($project['completion_date']))); ?></span><?php endif; ?>
+                                <?php if (!empty($project['completion_date'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date_label($project['completion_date'] ?? '')); ?></span><?php endif; ?>
                             </p>
-                            <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_details')); ?> &rarr;</a>
+                            <a class="uni-btn" href="project-details.php?id=<?php echo (int) $project['id']; ?>"><?php echo e(t('common_view_detail')); ?> &rarr;</a>
                         </div>
                     </article>
                 </div>
@@ -105,8 +142,8 @@ require __DIR__ . '/includes/navbar.php';
         </div>
     </section>
 
-    <!-- 4. GALLERY — exactly four images on the homepage -->
-    <section class="section section-beige" id="gallery">
+    <!-- 5. GALLERY — exactly four images on the homepage -->
+    <section class="section" id="gallery">
         <div class="container">
             <div class="section-head text-center">
                 <h2 class="section-title"><?php echo e(t('gallery_title')); ?></h2>
@@ -114,13 +151,13 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach ($gallery as $index => $image): ?>
-                <div class="col-6 col-md-6 col-lg-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <article class="uni-card gallery-item reveal h-100">
                         <div class="uni-media">
-                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
-                               data-src="<?php echo e($image['image']); ?>"
+                            <a href="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
+                               data-src="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>"
                                data-caption="<?php echo e(loc_caption($image)); ?>">
-                                <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-gallery-facade.svg';">
                             </a>
                             <?php if (!empty($image['category'])): ?>
                             <span class="uni-badge"><?php echo e(gallery_category_label($image['category'])); ?></span>
@@ -131,9 +168,9 @@ require __DIR__ . '/includes/navbar.php';
                             <p class="uni-desc"><?php echo e(loc_caption($image)); ?></p>
                             <p class="uni-meta">
                                 <?php if (!empty($image['category'])): ?><span><?php echo e(gallery_category_label($image['category'])); ?></span><?php endif; ?>
-                                <?php if (!empty($image['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date('M Y', strtotime($image['created_at']))); ?></span><?php endif; ?>
+                                <?php if (!empty($image['created_at'])): ?><span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?php echo e(date_label($image['created_at'] ?? '')); ?></span><?php endif; ?>
                             </p>
-                            <button type="button" class="uni-btn" data-lightbox-btn="<?php echo (int) $index; ?>"><?php echo e(t('common_view_details')); ?> &rarr;</button>
+                            <a class="uni-btn" href="gallery.php"><?php echo e(t('common_view_detail')); ?> &rarr;</a>
                         </div>
                     </article>
                 </div>

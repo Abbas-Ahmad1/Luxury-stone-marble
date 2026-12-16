@@ -345,3 +345,74 @@
         }
     });
 })();
+
+/**
+ * Client update — JavaScript form validation (quote form).
+ * Progressive enhancement only: inline AR/EN errors before submit;
+ * server-side validation + CSRF in quote-submit.php remain authoritative.
+ * Runs in capture phase so an invalid form never reaches the AJAX handler.
+ */
+(function () {
+    'use strict';
+    document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('quote-form');
+        if (!form) { return; }
+        var ar = (document.documentElement.lang || '').indexOf('ar') === 0;
+        var msg = ar ? {
+            required: 'هذا الحقل مطلوب.', name: 'الاسم مطلوب (3–100 حرف).',
+            phone: 'يرجى إدخال رقم جوال صحيح (9–15 رقمًا).', city: 'المدينة مطلوبة (2–100 حرف).',
+            service: 'يرجى اختيار خدمة.', details: 'تفاصيل المشروع مطلوبة (10–2000 حرف).'
+        } : {
+            required: 'This field is required.', name: 'Full name is required (3–100 characters).',
+            phone: 'Please enter a valid phone number (9–15 digits).', city: 'City is required (2–100 characters).',
+            service: 'Please choose a service.', details: 'Project details are required (10–2000 characters).'
+        };
+        function setError(input, text) {
+            input.classList.add('is-invalid');
+            input.setAttribute('aria-invalid', 'true');
+            var fb = document.createElement('div');
+            fb.className = 'invalid-feedback d-block js-validation-error';
+            fb.textContent = text;
+            input.after(fb);
+        }
+        function clearErrors() {
+            form.querySelectorAll('.js-validation-error').forEach(function (el) { el.remove(); });
+            form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) {
+                el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid');
+            });
+        }
+        function validate() {
+            clearErrors();
+            var ok = true, first = null;
+            function check(name, valid, text) {
+                var input = form.querySelector('[name="' + name + '"]');
+                if (input && !valid) { setError(input, text); ok = false; if (!first) { first = input; } }
+            }
+            var val = function (name) {
+                var el = form.querySelector('[name="' + name + '"]');
+                return el ? el.value.trim() : '';
+            };
+            var name = val('full_name'), phone = val('phone'), city = val('city'),
+                service = val('service_id'), details = val('project_details');
+            var digits = phone.replace(/[^0-9]/g, '');
+            check('full_name', name.length >= 3 && name.length <= 100, msg.name);
+            check('phone', /^[+0-9][0-9\s-]*$/.test(phone) && digits.length >= 9 && digits.length <= 15, msg.phone);
+            check('city', city.length >= 2 && city.length <= 100, msg.city);
+            check('service_id', service !== '', msg.service);
+            check('project_details', details.length >= 10 && details.length <= 2000, msg.details);
+            if (first) { first.focus(); }
+            return ok;
+        }
+        form.addEventListener('submit', function (event) {
+            if (!validate()) { event.preventDefault(); event.stopImmediatePropagation(); }
+        }, true);
+        form.addEventListener('input', function (event) {
+            var t = event.target;
+            if (t && t.classList) {
+                t.classList.remove('is-invalid'); t.removeAttribute('aria-invalid');
+                var fb = t.nextElementSibling;
+                if (fb && fb.classList.contains('js-validation-error')) { fb.remove(); }
+            }
+        });
+    });
+})();

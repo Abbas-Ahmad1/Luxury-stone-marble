@@ -14,7 +14,10 @@ require __DIR__ . '/includes/home-data.php';
 
 $home = get_home_data();
 $services = $home['services'];
-$pageTitle = t('about_page_title') . ' | ' . t('site_name');
+$aboutTitle = site_setting($lang === 'ar' ? 'about_title_ar' : 'about_title_en', t('about_page_title'));
+$aboutText = site_setting($lang === 'ar' ? 'about_text_ar' : 'about_text_en', t('about_text'));
+$aboutImage = site_setting('about_image', IMG_ABOUT);
+$pageTitle = $aboutTitle . ' | ' . t('site_name');
 $pageDescription = t('about_page_intro');
 
 require __DIR__ . '/includes/header.php';
@@ -27,14 +30,14 @@ require __DIR__ . '/includes/navbar.php';
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
                     <div class="about-image reveal">
-                        <img src="<?php echo e(IMG_ABOUT); ?>" alt="<?php echo e(t('about_title')); ?>" loading="lazy" class="img-fluid">
+                        <img src="<?php echo e($aboutImage); ?>" alt="<?php echo e($aboutTitle); ?>" loading="lazy" class="img-fluid">
                         <span class="about-frame" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <h1 class="section-title"><?php echo e(t('about_page_title')); ?></h1>
+                    <h1 class="section-title"><?php echo e($aboutTitle); ?></h1>
                     <p><?php echo e(t('about_page_intro')); ?></p>
-                    <p><?php echo e(t('about_text')); ?></p>
+                    <p><?php echo e($aboutText); ?></p>
                     <p class="text-muted small"><?php echo e(t('about_note')); ?></p>
                 </div>
             </div>
@@ -50,11 +53,11 @@ require __DIR__ . '/includes/navbar.php';
             </div>
             <div class="row g-4">
                 <?php foreach (array_slice($services, 0, 4) as $service): ?>
-                <div class="col-6 col-md-6 col-lg-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <article class="uni-card service-card reveal h-100">
                         <div class="uni-media">
                             <a href="service-details.php?id=<?php echo (int) $service['id']; ?>">
-                                <img src="<?php echo e($service['image'] ?? ''); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($service['image'] ?? '', 'assets/img/placeholder-service-marble.svg')); ?>" alt="<?php echo e(loc_title($service)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-service-marble.svg';">
                             </a>
                             <span class="uni-badge"><?php echo e(t('service_badge')); ?></span>
                         </div>

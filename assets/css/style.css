@@ -105,7 +105,7 @@ a:hover { color: var(--gold); }
     color: var(--white);
     background:
         linear-gradient(rgba(32, 32, 32, 0.72), rgba(32, 32, 32, 0.55)),
-        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=70")
+        url("../img/placeholder-hero.svg")
         center / cover no-repeat;
 }
 .hero-title { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.25; }
@@ -518,4 +518,99 @@ img { max-width: 100%; }
 @media (max-width: 576px) {
     .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
     .site-footer { padding: 2.5rem 0 1rem; }
+}
+
+/* ==========================================================================
+   Debugging round (Dec 2026): equal cards, navbar brand visibility,
+   responsive 4/2/1, professional 404. Theme unchanged: charcoal/gold.
+   ========================================================================== */
+
+/* No horizontal scrolling anywhere */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, video { max-width: 100%; }
+
+/* --- Navbar: logo + full company name/tagline, never truncated --- */
+.brand { min-width: 0; max-width: calc(100% - 64px); }
+.brand-logo {
+    width: 48px; height: 48px; flex: 0 0 auto;
+    object-fit: contain; border-radius: 8px; background: var(--white);
+}
+.brand-text { min-width: 0; }
+.brand-name { white-space: normal; overflow-wrap: break-word; line-height: 1.3; }
+.brand-tagline {
+    max-width: none; white-space: normal; overflow: visible;
+    text-overflow: clip; line-height: 1.35;
+}
+.site-navbar .navbar-toggler { flex: 0 0 auto; }
+.site-navbar .nav-link { padding: 0.5rem 0.65rem; }
+.site-navbar .dropdown-menu { max-width: min(320px, 92vw); }
+.site-navbar .dropdown-item { overflow-wrap: break-word; }
+.lang-switch { flex: 0 0 auto; }
+@media (max-width: 576px) {
+    /* Tagline stays visible on mobile (smaller), name wraps if needed */
+    .brand-tagline { display: block; font-size: 0.62rem; }
+    .brand-name { font-size: 0.95rem; }
+    .brand-logo, .brand-mark { width: 40px; height: 40px; }
+    .brand { gap: 0.55rem; }
+}
+
+/* --- Equal cards: same width (grid), same height (flex + h-100),
+       consistent image height, title/description alignment,
+       View Detail pinned to the card bottom --- */
+.uni-card { height: 100%; width: 100%; }
+.uni-media { flex: 0 0 auto; overflow: hidden; }
+.uni-media img {
+    width: 100%; height: 220px; aspect-ratio: auto;
+    object-fit: cover; object-position: center; display: block;
+}
+.gallery-item.uni-card .uni-media img { height: 220px; aspect-ratio: auto; }
+.uni-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1 1 auto; }
+.uni-title {
+    font-size: 1.08rem; line-height: 1.45; font-weight: 700;
+    margin: 0 0 0.6rem; overflow-wrap: break-word;
+}
+.uni-desc {
+    font-size: 0.93rem; line-height: 1.75; text-align: start;
+    margin: 0 0 0.9rem; flex: 1 1 auto; overflow-wrap: break-word;
+}
+.uni-meta { margin-top: auto; }
+.uni-btn { margin-top: auto; }
+.uni-meta + .uni-btn { margin-top: 0; }
+@media (max-width: 991px) {
+    .uni-media img, .gallery-item.uni-card .uni-media img { height: 200px; }
+}
+@media (max-width: 575px) {
+    .uni-media img, .gallery-item.uni-card .uni-media img { height: 210px; }
+    .uni-body { padding: 1.1rem; }
+    .uni-title { font-size: 1.02rem; }
+    .uni-desc { font-size: 0.9rem; }
+}
+
+/* --- Professional 404 (black/gold, responsive) --- */
+.notfound-section {
+    padding: 4.5rem 0 5.5rem;
+    background: linear-gradient(180deg, var(--charcoal) 0, var(--charcoal) 46%, var(--beige) 46.1%, var(--beige) 100%);
+}
+.notfound-brand {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 1.5rem; text-align: start;
+}
+.notfound-brand-text { display: flex; flex-direction: column; line-height: 1.3; }
+.notfound-brand-name { color: var(--white); font-weight: 700; font-size: 1.1rem; }
+.notfound-brand-tagline { color: var(--grey); font-size: 0.72rem; }
+.notfound-number {
+    font-size: clamp(6rem, 22vw, 11rem); line-height: 1; margin: 0;
+    text-shadow: 0 10px 34px rgba(0, 0, 0, 0.35);
+}
+.notfound-heading {
+    font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700;
+    color: var(--charcoal); margin: 1.6rem 0 0.7rem;
+}
+.notfound-text {
+    color: var(--muted); max-width: 560px; margin: 0 auto;
+    font-size: 1.02rem; line-height: 1.8;
+}
+@media (max-width: 575px) {
+    .notfound-section { padding: 3rem 0 4rem; }
+    .notfound-section .btn { width: 100%; max-width: 320px; }
 }

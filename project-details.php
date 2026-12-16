@@ -11,7 +11,10 @@ require __DIR__ . '/includes/language.php';
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/includes/home-data.php';
 
-$id = (int) ($_GET['id'] ?? 0);
+// Strict ID validation: only a positive whole number is accepted
+// (?id=abc, ?id=1abc, ?id=-5, ?id[]=1 all become the custom 404).
+$rawId = $_GET['id'] ?? '';
+$id = (is_string($rawId) && ctype_digit($rawId)) ? (int) $rawId : 0;
 $project = ($id > 0) ? find_project($id) : null;
 $home = get_home_data();
 
@@ -73,7 +76,7 @@ require __DIR__ . '/includes/navbar.php';
             <?php else: ?>
                 <div class="row g-5">
                     <div class="col-lg-6">
-                        <img src="<?php echo e($project['image'] ?? ''); ?>" alt="<?php echo e(loc_title($project)); ?>" class="img-fluid rounded w-100 detail-image">
+                        <img src="<?php echo e(image_url($project['image'] ?? '')); ?>" alt="<?php echo e(loc_title($project)); ?>" class="img-fluid rounded w-100 detail-image" onerror="this.onerror=null;this.src='assets/img/placeholder-project-1.svg';">
                         <?php if (!empty($project['demo'])): ?>
                         <p class="text-muted small mt-2 mb-0"><?php echo e(t('projects_demo_note')); ?></p>
                         <?php endif; ?>
@@ -105,10 +108,10 @@ require __DIR__ . '/includes/navbar.php';
                     <?php foreach ($relatedGallery as $index => $image): ?>
                     <div class="col-6 col-md-3">
                         <figure class="gallery-item">
-                            <a href="<?php echo e($image['image']); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
-                               data-src="<?php echo e($image['image']); ?>"
+                            <a href="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>" target="_blank" rel="noopener noreferrer" data-lightbox data-index="<?php echo (int) $index; ?>"
+                               data-src="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>"
                                data-caption="<?php echo e(loc_caption($image)); ?>">
-                                <img src="<?php echo e($image['image']); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
+                                <img src="<?php echo e(image_url($image['image'] ?? '', 'assets/img/placeholder-gallery-facade.svg')); ?>" alt="<?php echo e(loc_caption($image)); ?>" loading="lazy">
                             </a>
                             <figcaption><?php echo e(loc_caption($image)); ?></figcaption>
                         </figure>
@@ -121,18 +124,23 @@ require __DIR__ . '/includes/navbar.php';
                 <h2 class="section-title mt-5"><?php echo e(t('project_related')); ?></h2>
                 <div class="row g-4">
                     <?php foreach ($related as $rel): ?>
-                    <div class="col-md-4">
-                        <article class="project-card h-100">
-                            <div class="project-image">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="uni-card project-card h-100">
+                            <div class="uni-media">
                                 <a href="project-details.php?id=<?php echo (int) $rel['id']; ?>">
-                                    <img src="<?php echo e($rel['image'] ?? ''); ?>" alt="<?php echo e(loc_title($rel)); ?>" loading="lazy">
+                                    <img src="<?php echo e(image_url($rel['image'] ?? '')); ?>" alt="<?php echo e(loc_title($rel)); ?>" loading="lazy" onerror="this.onerror=null;this.src='assets/img/placeholder-project-1.svg';">
                                 </a>
+                                <?php if (!empty($rel['category'])): ?>
+                                <span class="uni-badge"><?php echo e($rel['category']); ?></span>
+                                <?php endif; ?>
                             </div>
-                            <div class="project-body">
-                                <h3><a href="project-details.php?id=<?php echo (int) $rel['id']; ?>"><?php echo e(loc_title($rel)); ?></a></h3>
-                                <p class="mb-1"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($rel['location'] ?? ''); ?></p>
-                                <p class="text-muted small mb-2"><?php echo e($rel['category'] ?? ''); ?></p>
-                                <a class="btn btn-outline-dark btn-sm" href="project-details.php?id=<?php echo (int) $rel['id']; ?>"><?php echo e(t('common_view_project')); ?></a>
+                            <div class="uni-body">
+                                <h3 class="uni-title"><a href="project-details.php?id=<?php echo (int) $rel['id']; ?>"><?php echo e(loc_title($rel)); ?></a></h3>
+                                <p class="uni-desc"><?php echo e(excerpt_words(loc_desc($rel), 80)); ?></p>
+                                <p class="uni-meta">
+                                    <?php if (!empty($rel['location'])): ?><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?php echo e($rel['location']); ?></span><?php endif; ?>
+                                </p>
+                                <a class="uni-btn" href="project-details.php?id=<?php echo (int) $rel['id']; ?>"><?php echo e(t('common_view_detail')); ?> &rarr;</a>
                             </div>
                         </article>
                     </div>

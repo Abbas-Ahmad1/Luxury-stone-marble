@@ -49,7 +49,7 @@ $navProjectsActive = in_array($currentPage, ['projects.php', 'project-details.ph
             <a class="navbar-brand brand" href="index.php">
                 <?php $siteLogo = site_setting('logo', ''); ?>
                 <?php if ($siteLogo !== ''): ?>
-                    <img src="<?php echo e($siteLogo); ?>" alt="<?php echo e(t('site_name')); ?>" style="height:44px;width:auto;border-radius:8px;">
+                    <img class="brand-logo" src="<?php echo e(image_url($siteLogo, 'assets/favicon.svg')); ?>" alt="<?php echo e(t('site_name')); ?>">
                 <?php else: ?>
                     <span class="brand-mark"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>
                 <?php endif; ?>
@@ -93,7 +93,7 @@ $navProjectsActive = in_array($currentPage, ['projects.php', 'project-details.ph
                         </ul>
                     </li>
                     <li class="nav-item"><a class="nav-link<?php echo $navActive('gallery.php'); ?>" href="<?php echo e($sectionAnchor('gallery')); ?>"><?php echo e(t('nav_gallery')); ?></a></li>
-                    <li class="nav-item"><a class="nav-link nav-admin-link" href="admin/login.php"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <?php echo e(t('nav_admin')); ?></a></li>
+                    <!-- Admin is intentionally not linked publicly; admin signs in directly at /admin/ -->
                 </ul>
                 <a class="btn btn-gold lang-switch" href="<?php echo e(url_with_lang($otherLang)); ?>">
                     <i class="fa-solid fa-globe" aria-hidden="true"></i> <?php echo e(t('lang_switch')); ?>

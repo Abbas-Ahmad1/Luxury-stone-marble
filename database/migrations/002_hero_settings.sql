@@ -5,7 +5,7 @@
 -- an existing value or deletes any record. Fresh installs already get
 -- these keys from database.sql.
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
-    ('hero_image', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80'),
+    ('hero_image', 'assets/img/placeholder-hero.svg'),
     ('hero_title_ar', 'جمال الحجر.. وفخامة الرخام'),
     ('hero_title_en', 'The Beauty of Stone. The Luxury of Marble.'),
     ('hero_description_ar', 'نقدم خدمات توريد وتركيب وترميم الحجر والرخام بأعلى معايير الجودة والاحترافية.'),

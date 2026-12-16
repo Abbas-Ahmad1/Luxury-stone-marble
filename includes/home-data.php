@@ -8,15 +8,15 @@
  * below so the homepage is never blank. Testimonials have NO fallback:
  * fake reviews are never invented — an empty table shows an empty state.
  *
- * All image URLs below were verified to return HTTP 200 (Unsplash).
- * They are stock photos; the owner replaces them with real photos.
+ * Demo images are LOCAL placeholder SVGs in assets/img/ (no external
+ * hotlinks). The owner replaces them with real photos in the admin panel.
  * Requires includes/language.php (t() and $lang) to be loaded first.
  */
 
 declare(strict_types=1);
 
-define('IMG_HERO', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80');
-define('IMG_ABOUT', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80');
+define('IMG_HERO', 'assets/img/placeholder-hero.svg');
+define('IMG_ABOUT', 'assets/img/placeholder-about.svg');
 
 function demo_services(): array
 {
@@ -24,27 +24,27 @@ function demo_services(): array
         ['id' => 1, 'title_ar' => 'تركيب البلاط', 'title_en' => 'Tile Installation',
          'description_ar' => 'تركيب دقيق للبلاط للأرضيات والجدران بتشطيب نظيف ومتين.',
          'description_en' => 'Precise tile installation for floors and walls with a clean, durable finish.',
-         'image' => 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+         'image' => 'assets/img/placeholder-service-tile.svg',
          'icon' => 'fa-solid fa-border-all', 'demo' => true],
         ['id' => 2, 'title_ar' => 'تركيب الرخام', 'title_en' => 'Marble Installation',
          'description_ar' => 'تركيب الرخام للمداخل والأرضيات وأسطح العمل بتشطيب فاخر.',
          'description_en' => 'Marble installation for entrances, floors and countertops with a premium finish.',
-         'image' => 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+         'image' => 'assets/img/placeholder-service-marble.svg',
          'icon' => 'fa-solid fa-gem', 'demo' => true],
         ['id' => 3, 'title_ar' => 'أعمال الحجر', 'title_en' => 'Stone Work',
          'description_ar' => 'أعمال حجر للواجهات والجدران الداخلية والخارجية بجودة عالية.',
          'description_en' => 'Stone work for facades and interior and exterior walls, built to a high standard.',
-         'image' => 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80',
+         'image' => 'assets/img/placeholder-service-stone.svg',
          'icon' => 'fa-solid fa-mountain', 'demo' => true],
         ['id' => 4, 'title_ar' => 'تلميع الرخام', 'title_en' => 'Marble Polishing',
          'description_ar' => 'تلميع الرخام لاستعادة اللمعان والجمال الطبيعي.',
          'description_en' => 'Marble polishing to restore natural shine and beauty.',
-         'image' => 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+         'image' => 'assets/img/placeholder-service-polishing.svg',
          'icon' => 'fa-solid fa-wand-magic-sparkles', 'demo' => true],
         ['id' => 5, 'title_ar' => 'إصلاح الأضرار', 'title_en' => 'Damage Repair',
          'description_ar' => 'إصلاح الشقوق والكسور والأضرار في الحجر والرخام.',
          'description_en' => 'Repair of cracks, chips and damage in stone and marble.',
-         'image' => 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80',
+         'image' => 'assets/img/placeholder-service-repair.svg',
          'icon' => 'fa-solid fa-screwdriver-wrench', 'demo' => true],
     ];
 }
@@ -60,22 +60,22 @@ function demo_projects(): array
          'description_ar' => 'مشروع تجريبي — واجهة حجرية لفيلا فاخرة.',
          'description_en' => 'Demo project — stone facade for a luxury villa.',
          'location' => 'Riyadh', 'category' => 'Villa',
-         'image' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-project-1.svg', 'demo' => true],
         ['id' => 2, 'title_ar' => 'أرضيات رخام سكنية (تجريبي)', 'title_en' => 'Marble Floor Residence (Demo)',
          'description_ar' => 'مشروع تجريبي — أرضيات رخام لمسكن.',
          'description_en' => 'Demo project — marble flooring for a residence.',
          'location' => 'Jeddah', 'category' => 'Residential',
-         'image' => 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-project-2.svg', 'demo' => true],
         ['id' => 3, 'title_ar' => 'تكسية حجرية لفيلا (تجريبي)', 'title_en' => 'Stone Cladding Villa (Demo)',
          'description_ar' => 'مشروع تجريبي — تكسية حجرية لواجهة فيلا.',
          'description_en' => 'Demo project — stone cladding for a villa facade.',
          'location' => 'Riyadh', 'category' => 'Villa',
-         'image' => 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-project-3.svg', 'demo' => true],
         ['id' => 4, 'title_ar' => 'رخام بهو فندقي (تجريبي)', 'title_en' => 'Hotel Lobby Marble (Demo)',
          'description_ar' => 'مشروع تجريبي — رخام لبهو تجاري.',
          'description_en' => 'Demo project — marble for a commercial lobby.',
          'location' => 'Dammam', 'category' => 'Commercial',
-         'image' => 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-project-4.svg', 'demo' => true],
     ];
 }
 
@@ -85,16 +85,16 @@ function demo_gallery(): array
     return [
         ['id' => 1, 'caption_ar' => 'واجهة مبنى حجرية فاخرة', 'caption_en' => 'Luxury stone building facade',
          'category' => 'facade',
-         'image' => 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-gallery-facade.svg', 'demo' => true],
         ['id' => 2, 'caption_ar' => 'أرضيات رخام', 'caption_en' => 'Marble flooring',
          'category' => 'flooring',
-         'image' => 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-gallery-flooring.svg', 'demo' => true],
         ['id' => 3, 'caption_ar' => 'درج رخام', 'caption_en' => 'Marble staircase',
          'category' => 'staircase',
-         'image' => 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-gallery-staircase.svg', 'demo' => true],
         ['id' => 4, 'caption_ar' => 'تركيب حجر احترافي', 'caption_en' => 'Professional stone installation',
          'category' => 'installation',
-         'image' => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80', 'demo' => true],
+         'image' => 'assets/img/placeholder-gallery-installation.svg', 'demo' => true],
     ];
 }
 
@@ -102,19 +102,25 @@ function demo_gallery(): array
 function loc_title(array $row): string
 {
     global $lang;
-    return ($lang === 'ar') ? ($row['title_ar'] ?? '') : ($row['title_en'] ?? '');
+    $primary = ($lang === 'ar') ? ($row['title_ar'] ?? '') : ($row['title_en'] ?? '');
+    $fallback = ($lang === 'ar') ? ($row['title_en'] ?? '') : ($row['title_ar'] ?? '');
+    return trim((string) $primary) !== '' ? (string) $primary : (string) $fallback;
 }
 
 function loc_desc(array $row): string
 {
     global $lang;
-    return ($lang === 'ar') ? ($row['description_ar'] ?? '') : ($row['description_en'] ?? '');
+    $primary = ($lang === 'ar') ? ($row['description_ar'] ?? '') : ($row['description_en'] ?? '');
+    $fallback = ($lang === 'ar') ? ($row['description_en'] ?? '') : ($row['description_ar'] ?? '');
+    return trim((string) $primary) !== '' ? (string) $primary : (string) $fallback;
 }
 
 function loc_caption(array $row): string
 {
     global $lang;
-    return ($lang === 'ar') ? ($row['caption_ar'] ?? '') : ($row['caption_en'] ?? '');
+    $primary = ($lang === 'ar') ? ($row['caption_ar'] ?? '') : ($row['caption_en'] ?? '');
+    $fallback = ($lang === 'ar') ? ($row['caption_en'] ?? '') : ($row['caption_ar'] ?? '');
+    return trim((string) $primary) !== '' ? (string) $primary : (string) $fallback;
 }
 
 /** Hero section data from the settings table (DB-driven, Dec 2026).

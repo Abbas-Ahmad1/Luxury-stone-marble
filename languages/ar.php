@@ -167,8 +167,8 @@ return [
     'privacy_title' => 'سياسة الخصوصية',
     'terms_title' => 'الشروط والأحكام',
     'notfound_title' => 'الصفحة غير موجودة',
-    'notfound_heading' => 'عذراً، الصفحة غير موجودة.',
-    'notfound_text' => 'قد يكون الرابط معطلاً أو تم نقل الصفحة أو إزالتها.',
+    'notfound_heading' => 'عذراً! الصفحة غير موجودة',
+    'notfound_text' => 'ربما تم حذف الصفحة التي تبحث عنها أو تغيير اسمها أو أنها غير متاحة مؤقتاً.',
     'notfound_home' => 'العودة إلى الصفحة الرئيسية',
     'notfound_back' => 'العودة',
     'admin_published_testimonials' => 'آراء العملاء المنشورة',
@@ -184,4 +184,6 @@ return [
     'card_status' => 'الحالة',
     'about_highlights_title' => 'ماذا نقدم',
     'about_highlights_subtitle' => 'خدماتنا الرئيسية — أعمال الحجر والرخام، من التركيب إلى الترميم.',
+    'services_subtitle'    => 'خدماتنا في الحجر والرخام والبلاط.',
+    'common_view_detail'   => 'عرض التفاصيل',
 ];
