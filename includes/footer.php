@@ -62,10 +62,11 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <?php echo date('Y'); ?> <?php echo e(t('site_name')); ?>. <?php echo e(t('footer_rights')); ?>
+            <p>&copy; 2027 <?php echo e(t('site_name')); ?>. <?php echo e(t('footer_rights')); ?>
                 <a href="privacy.php"><?php echo e(t('footer_privacy')); ?></a> &middot;
                 <a href="terms.php"><?php echo e(t('footer_terms')); ?></a>
             </p>
+            <p>Design and developed by <a href="https://wa.me/923070070074" target="_blank" rel="noopener noreferrer">Abbas Ahmad</a></p>
         </div>
     </div>
 </footer>
